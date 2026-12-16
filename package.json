@@ -5,17 +5,26 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "check:assessment": "node scripts/assessment.check.mjs"
+    "start": "next start",
+    "test": "node --test scripts/*.test.mjs && node scripts/assessment.check.mjs",
+    "check:assessment": "node scripts/assessment.check.mjs",
+    "db:dev": "pglite-server --db=.pglite --port=5544 --max-connections=5",
+    "db:setup": "node --env-file=.env.local scripts/db-setup.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@vercel/functions": "^4.0.1",
     "gsap": "^3.15.1",
     "next": "^16.5.1",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-socket": "^0.3.4",
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "typescript": "^7.0.2"

@@ -1,6 +1,7 @@
 import Logo from '@/components/Logo';
 import type { Metadata } from 'next';
 import Assessment from '@/components/Assessment';
+import EnquiryForm from '@/components/EnquiryForm';
 import DepartmentsV2 from '@/components/v2/DepartmentsV2';
 import InsightsV2 from '@/components/v2/InsightsV2';
 import MotionV2 from '@/components/v2/MotionV2';
@@ -272,7 +273,7 @@ export default function HomeV2() {
               </div>
             </section>
 
-            {/* 10. FINAL CONVERSION: the enquiry form (a mailto stand-in until the client gives a form address) */}
+            {/* 10. FINAL CONVERSION: the enquiry form */}
             <section className="section" id="book" aria-labelledby="book-h">
               <div className="wrap">
                 <div className="grid grid--top">
@@ -285,35 +286,7 @@ export default function HomeV2() {
                       <img className="frame__img" src={src('photo-f61683388')} srcSet={srcset('photo-f61683388')} sizes="(max-width: 639px) 200vw, (max-width: 1023px) 100vw, 40vw" width={1280} height={859} alt="An open-plan office floor with tall factory windows, one person at a desk among empty chairs" loading="lazy" data-source="stand-in" data-subject="office floor" />
                     </div>
                   </div>
-                  <form className="form book__form span-6 start-7 v2-rise" action={site.mailto} method="post" encType="text/plain" data-endpoint="" noValidate>
-                    <div className="field"><label htmlFor="f-name">Name</label>
-                      <input id="f-name" name="name" type="text" autoComplete="name" required aria-describedby="f-name-err" />
-                      <p className="field__error" id="f-name-err" hidden>Write the name we should use.</p></div>
-                    <div className="field"><label htmlFor="f-email">Business email</label>
-                      <input id="f-email" name="email" type="email" autoComplete="email" inputMode="email" required aria-describedby="f-email-err" />
-                      <p className="field__error" id="f-email-err" hidden>Write an email address with an @, like name@company.com.</p></div>
-                    <div className="field"><label htmlFor="f-company">Company</label>
-                      <input id="f-company" name="company" type="text" autoComplete="organization" required aria-describedby="f-company-err" />
-                      <p className="field__error" id="f-company-err" hidden>Write your company’s name.</p></div>
-                    <div className="field"><label htmlFor="f-industry">Industry</label>
-                      <input id="f-industry" name="industry" type="text" autoComplete="off" aria-describedby="f-industry-err" />
-                      <p className="field__error" id="f-industry-err" hidden>Write your industry in a few words.</p></div>
-                    <div className="field"><label htmlFor="f-size">Company size</label>
-                      <select id="f-size" name="size" defaultValue="" aria-describedby="f-size-err">
-                        <option value="" disabled>Choose a size</option>
-                        <option>1 to 10 people</option>
-                        <option>11 to 50 people</option>
-                        <option>51 to 200 people</option>
-                        <option>More than 200 people</option>
-                      </select>
-                      <p className="field__error" id="f-size-err" hidden>Choose how many people work at your company.</p></div>
-                    <div className="field field--full"><label htmlFor="f-challenge">Main challenge</label>
-                      <textarea id="f-challenge" name="challenge" rows={3} aria-describedby="f-challenge-err" />
-                      <p className="field__error" id="f-challenge-err" hidden>Write a line about what you want to improve.</p></div>
-                    <div className="btn-row"><button className="btn btn--primary" type="submit">{site.primary}</button></div>
-                    <p className="form__status" role="status" data-form-status />
-                    <p className="t-small muted">We reply by email to arrange a time.</p>
-                  </form>
+                  <EnquiryForm className="span-6 start-7 v2-rise" />
                 </div>
               </div>
             </section>
@@ -342,7 +315,7 @@ export default function HomeV2() {
                 <div className="footer__legal">
                   <span>&copy; 2026 {site.fullName}</span>
                   <div className="socials" />
-                  <a className="credits" href="credits.html">Photographs via Wikimedia Commons</a>
+                  <a className="credits" href="/credits">Photographs via Wikimedia Commons</a>
                 </div>
               </div>
               <p className="v2-giant" aria-hidden="true">{site.name}</p>

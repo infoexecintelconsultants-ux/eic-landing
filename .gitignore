@@ -3,6 +3,13 @@ node_modules/
 out/
 next-env.d.ts
 shots/
+
+# secrets and the local database
+.env*
+!.env.example
+.pglite/
+tsconfig.tsbuildinfo
+
 .taste-skill/
 
 # internal client documents: this repo is public
