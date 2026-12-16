@@ -1,7 +1,9 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { dims, levels, questions, snapshot, type Level } from '@/content/home';
+import { newId } from '@/lib/new-id';
+import SnapshotForm from './SnapshotForm';
 
 const meter = (l: Level) => levels.indexOf(l) + 1;
 
@@ -10,8 +12,21 @@ export default function Assessment() {
   const [step, setStep] = useState(0);
   const head = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
+  const [id, setId] = useState('');
   const done = step === questions.length;
   const result = done ? snapshot(answers as number[]) : null;
+
+  // counts the assessment without a name; the visitor's result never waits for it
+  useEffect(() => {
+    if (!done) return;
+    const newest = newId();
+    setId(newest);
+    const body = new FormData();
+    body.set('assessment_id', newest);
+    body.set('answers', answers.join(','));
+    body.set('source_page', location.pathname + location.search);
+    fetch('/api/assessment', { method: 'POST', body, keepalive: true }).catch(() => {});
+  }, [done]); // once for each finished assessment: its answers cannot change any more
 
   // move the focus to the new question or the result, so keyboard and screen reader users follow the swap
   const go = (n: number) => {
@@ -24,7 +39,15 @@ export default function Assessment() {
     if (!result) return;
     const text = `My EIC snapshot: ${dims.map((d) => `${d.label}: ${result[d.id]}`).join('; ')}.`;
     const field = document.getElementById('f-challenge') as HTMLTextAreaElement | null;
-    if (field && !field.value.includes('My EIC snapshot')) field.value = field.value ? `${field.value}\n\n${text}` : text;
+    if (!field) return;
+    // a second snapshot replaces the first, so the words and the linked answers always agree
+    const own = field.value.replace(/\s*My EIC snapshot: .*\.$/m, '');
+    field.value = own ? `${own}\n\n${text}` : text;
+    for (const [name, value] of [['assessment_id', id], ['answers', answers.join(',')]]) {
+      const hidden = field.form?.elements.namedItem(name);
+      if (hidden instanceof HTMLInputElement) hidden.value = value;
+    }
+    field.dispatchEvent(new Event('input', { bubbles: true })); // so the form keeps it through a reload
   };
 
   return (
@@ -67,6 +90,7 @@ export default function Assessment() {
             <p className="t-label muted">Your result</p>
             <p className="quiz__title">Your business intelligence snapshot</p>
             <p>An indicative self-assessment, not a formal audit. The next step is a consultation on where your business can improve.</p>
+            <p className="t-small muted">We keep the answers without your name, to see how businesses compare.</p>
           </div>
           <div className="span-6 start-7">
             <dl className="quiz__result">
@@ -82,9 +106,10 @@ export default function Assessment() {
                 </div>
               ))}
             </dl>
+            <SnapshotForm key={id} assessmentId={id} answers={answers as number[]} />
             <div className="quiz__nav">
               <button type="button" className="link" onClick={() => { setAnswers(questions.map(() => undefined)); go(0); }}>Start again</button>
-              <a className="btn btn--secondary" href="#book" onClick={sendSnapshot}>Send this snapshot</a>
+              <a className="btn btn--secondary" href="#book" onClick={sendSnapshot}>Discuss it with us</a>
             </div>
           </div>
         </div>

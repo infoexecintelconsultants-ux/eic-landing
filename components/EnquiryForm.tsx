@@ -2,10 +2,13 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { companySizes, notice, site } from '@/content/home';
+import { newId } from '@/lib/new-id';
+import { sendLead, type Answer } from '@/lib/send-lead';
 
 // The kit (public/assets/system.js) checks the fields; this component sends them to /api/lead.
 // What the visitor types stays in this tab until it is stored, so a failed send or a reload loses nothing.
 const KEY = 'eic-enquiry';
+const SNAPSHOT = ['assessment_id', 'answers']; // filled by the assessment's "Discuss it with us"
 type Draft = { fields: Record<string, string>; attempt?: { id: string; fields: string } };
 
 const keep = (draft: Draft | null) => {
@@ -14,7 +17,7 @@ const keep = (draft: Draft | null) => {
 };
 const read = (form: HTMLFormElement) => Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v)]));
 
-type Status = { kind: 'idle' | 'busy' | 'slow' } | { kind: 'sent'; ref: number; email: string } | { kind: 'failed'; why: string };
+type Status = { kind: 'idle' | 'busy' | 'slow' } | (Answer & { email: string });
 
 export default function EnquiryForm({ className = '' }: { className?: string }) {
   const form = useRef<HTMLFormElement>(null);
@@ -45,32 +48,24 @@ export default function EnquiryForm({ className = '' }: { className?: string }) 
     const el = e.currentTarget;
     const fields = read(el);
     const text = JSON.stringify(fields);
-    // the same words keep their id, so a retry is never stored twice; edited words are a new enquiry.
-    // randomUUID is missing on plain http (a phone on the local network): the server then makes the id
-    if (attempt.current?.fields !== text) attempt.current = { id: crypto.randomUUID?.() ?? '', fields: text };
+    // the same words keep their id, so a retry is never stored twice; edited words are a new enquiry
+    if (attempt.current?.fields !== text) attempt.current = { id: newId(), fields: text };
     keep({ fields, attempt: attempt.current });
 
     const body = new FormData(el);
     body.set('submission_id', attempt.current.id);
-    body.set('source_page', location.pathname + location.search);
     setStatus({ kind: 'busy' });
     const slow = setTimeout(() => setStatus({ kind: 'slow' }), 300);
-    let next: Status;
-    try {
-      const res = await fetch('/api/lead', { method: 'POST', body, headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
-      const answer = await res.json().catch(() => null);
-      if (res.ok && answer?.ref) {
-        next = { kind: 'sent', ref: answer.ref, email: fields.email };
-        attempt.current = undefined;
-        keep(null);
-        el.reset();
-      } else next = { kind: 'failed', why: answer?.error ?? 'Our side has a fault. Try again in a minute.' };
-    } catch {
-      next = { kind: 'failed', why: 'The connection failed. Check it and try again.' };
+    const answer = await sendLead(body);
+    if (answer.kind === 'sent') {
+      attempt.current = undefined;
+      keep(null);
+      el.reset();
+      for (const name of SNAPSHOT) (el.elements.namedItem(name) as HTMLInputElement).value = ''; // reset() skips hidden fields
     }
     clearTimeout(slow);
     busy.current = false;
-    setStatus(next);
+    setStatus({ ...answer, email: fields.email });
   };
 
   const waiting = status.kind === 'busy' || status.kind === 'slow';
@@ -99,6 +94,7 @@ export default function EnquiryForm({ className = '' }: { className?: string }) 
       <div className="field field--full"><label htmlFor="f-challenge">Main challenge</label>
         <textarea id="f-challenge" name="challenge" rows={3} maxLength={5000} aria-describedby="f-challenge-err" />
         <p className="field__error" id="f-challenge-err" hidden>Write a line about what you want to improve.</p></div>
+      {SNAPSHOT.map((name) => <input key={name} type="hidden" name={name} />)}
       {/* a trap for bots: people never see it, and a filled one is stored with a flag */}
       <div className="sr-only" aria-hidden="true"><label>Leave this empty<input name="leave_empty" type="text" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="btn-row"><button className="btn btn--primary" type="submit" disabled={waiting} aria-busy={waiting || undefined}>{site.primary}</button></div>
@@ -106,10 +102,10 @@ export default function EnquiryForm({ className = '' }: { className?: string }) 
       <p className="form__status" role="status" data-form-status />
       <div className="form__result" role="status" tabIndex={-1} ref={result}>
         {status.kind === 'slow' && <p>Sending</p>}
-        {status.kind === 'sent' && <p><strong>Thank you. Your enquiry is saved, reference {status.ref}.</strong> We reply to {status.email}. If that address is wrong, send the form again.</p>}
+        {status.kind === 'sent' && <p><strong>Thank you. Your enquiry is saved, reference {status.ref}.</strong> {status.emailed ? `A confirmation is on its way to ${status.email}, and we reply there too.` : `We reply to ${status.email}.`} If that address is wrong, send the form again.</p>}
         {status.kind === 'failed' && <p><strong>Not sent. Nothing you typed is lost.</strong> {status.why}{site.email && <> Or write to <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.</>}</p>}
       </div>
-      <p className="t-small muted">{notice.text}</p>
+      <p className="t-small muted">{notice.enquiry} <a className="link" href="/privacy">Privacy notice</a></p>
     </form>
   );
 }

@@ -1,36 +1,17 @@
 // Saves real enquiries through the API route into an in-memory Postgres. Run: npm test
 import assert from 'node:assert/strict';
-import { after, before, beforeEach, test } from 'node:test';
-import { readFileSync } from 'node:fs';
-import { PGlite } from '@electric-sql/pglite';
-import { PGLiteSocketServer } from '@electric-sql/pglite-socket';
+import { test } from 'node:test';
+import { good, pg, post, rows as sql, snap } from './test-db.mjs';
 
-const pg = new PGlite();
-const server = new PGLiteSocketServer({ db: pg, port: 5599, host: '127.0.0.1', maxConnections: 5 });
-process.env.DATABASE_URL = 'postgres://postgres:postgres@127.0.0.1:5599/postgres';
 const { POST } = await import('../app/api/lead/route.ts');
-const { pool } = await import('../lib/db.ts');
-const schema = readFileSync(new URL('../db/schema.sql', import.meta.url), 'utf8');
-
-before(async () => { await server.start(); });
-beforeEach(async () => { await pg.exec('drop table if exists leads'); await pg.exec(schema); });
-after(async () => { await pool.end(); await server.stop(); await pg.close(); });
-
-const good = {
-  submission_id: '0b7c9f0e-5d7e-4c7e-9d1a-2f6f0a1b2c3d', name: 'Asha Rao', email: 'asha@example.com', company: 'Rao Textiles',
-  industry: 'Textiles', size: '11 to 50 people', challenge: 'Orders are tracked by hand.', source_page: '/v2?utm_source=linkedin',
-};
-const send = (fields, accept = 'application/json') => {
-  const body = new FormData();
-  for (const [k, v] of Object.entries(fields)) if (v !== undefined) body.set(k, v);
-  return POST(new Request('http://localhost/api/lead', { method: 'POST', body, headers: { Accept: accept } }));
-};
-const rows = async () => (await pg.query('select * from leads order by ref')).rows;
+const { POST: assess } = await import('../app/api/assessment/route.ts');
+const send = (fields, accept) => post(POST, fields, accept);
+const rows = () => sql('select * from leads order by ref');
 
 test('a valid enquiry is stored with everything the visitor typed', async () => {
   const res = await send(good);
   assert.equal(res.status, 201);
-  assert.deepEqual(await res.json(), { ref: 1001 });
+  assert.deepEqual(await res.json(), { ref: 1001, emailed: false });
   const [row, ...rest] = await rows();
   assert.equal(rest.length, 0);
   for (const [k, v] of Object.entries(good)) assert.equal(row[k], v, k);
@@ -50,7 +31,7 @@ test('sending the same submission again stores one row and returns the same refe
   await send(good);
   const res = await send(good);
   assert.equal(res.status, 201);
-  assert.deepEqual(await res.json(), { ref: 1001 });
+  assert.deepEqual(await res.json(), { ref: 1001, emailed: false });
   assert.equal((await rows()).length, 1);
 });
 
@@ -92,7 +73,7 @@ test('a line break inside the challenge is kept', async () => {
 
 test('a database fault never looks like success', async (t) => {
   const log = t.mock.method(console, 'error', () => {});
-  await pg.exec('drop table leads');
+  await pg.exec('drop table leads cascade');
   const res = await send(good);
   assert.equal(res.status, 503);
   assert.ok((await res.json()).error);
@@ -116,4 +97,42 @@ test('without scripts the visitor still gets a readable page', async () => {
   assert.match(res.headers.get('content-type'), /text\/html/);
   assert.match(await res.text(), /1001/);
   assert.equal((await rows()).length, 1);
+});
+
+test('the emailed assessment is stored with levels worked out by the server', async () => {
+  const res = await send(snap);
+  assert.equal(res.status, 201);
+  const [lead] = await rows();
+  assert.deepEqual([lead.kind, lead.email, lead.name, lead.assessment_id], ['assessment', snap.email, null, snap.assessment_id]);
+  const [a] = await sql('select * from assessments');
+  assert.deepEqual(a.answers, [0, 2, 2, 1, 0]);
+  assert.deepEqual([a.efficiency, a.readiness, a.automation, a.decisions], ['Needs improvement', 'Developing', 'High', 'Moderate']);
+});
+
+test('an assessment completed first and emailed later stays one assessment', async () => {
+  assert.equal((await post(assess, snap)).status, 204);
+  assert.equal((await rows()).length, 0);
+  const [a] = await sql('select * from assessments');
+  assert.ok(!JSON.stringify(a).includes('@'), 'the anonymous row holds no address');
+  await send(snap);
+  assert.equal((await sql('select * from assessments')).length, 1);
+});
+
+for (const answers of ['', '0,1,2', '0,1,2,3,4', 'a,b,c,d,e', '0,0,0,0,1.5', undefined]) {
+  test(`assessment answers "${answers}" are refused`, async () => {
+    assert.equal((await send({ ...snap, answers })).status, 400);
+    assert.equal((await post(assess, { ...snap, answers })).status, 400);
+    assert.equal((await sql('select * from assessments')).length, 0);
+  });
+}
+
+test('an enquiry sent with a snapshot is linked to it', async () => {
+  await send({ ...good, assessment_id: snap.assessment_id, answers: snap.answers });
+  assert.equal((await rows())[0].assessment_id, snap.assessment_id);
+});
+
+test('broken snapshot data never blocks an enquiry', async () => {
+  const res = await send({ ...good, assessment_id: 'x', answers: '9' });
+  assert.equal(res.status, 201);
+  assert.equal((await rows())[0].assessment_id, null);
 });
