@@ -1,0 +1,105 @@
+/* EIC page CSS: only what sits inside a visual or an interactive block, on the system's tokens. */
+
+/* hero float card: the four stages as one rising line, drawn once on load */
+.hero__chart { width: 300px; display: grid; gap: var(--s-2); }
+.hero__line { display: block; width: 100%; height: auto; overflow: visible; }
+.hero__line-base { stroke: var(--line); stroke-width: 1; fill: none; }
+.hero__line-path { stroke: var(--accent); stroke-width: 2; fill: none; stroke-linecap: round; stroke-dasharray: 300; stroke-dashoffset: 0; }
+.hero__line circle { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+.hero__stages { display: flex; justify-content: space-between; font-size: var(--t-label); font-weight: 500; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__line-path { animation: eic-draw 1.4s cubic-bezier(.22, 1, .36, 1) .5s both; }
+  .hero__line circle { animation: eic-dot .5s cubic-bezier(.22, 1, .36, 1) both; }
+  .hero__line circle:nth-of-type(1) { animation-delay: .5s; }
+  .hero__line circle:nth-of-type(2) { animation-delay: .85s; }
+  .hero__line circle:nth-of-type(3) { animation-delay: 1.2s; }
+  .hero__line circle:nth-of-type(4) { animation-delay: 1.55s; }
+}
+@keyframes eic-draw { from { stroke-dashoffset: 300; } }
+@keyframes eic-dot { from { opacity: 0; } }
+
+/* the business challenge: one wide photograph, the four symptoms under it */
+.challenge__photo { height: 300px; }
+.challenge__list { margin-top: var(--s-6); list-style: none; padding: 0; }
+.challenge__list h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; margin-bottom: var(--s-2); }
+@media (max-width: 1023px) { .challenge__list > li { grid-column: span 6; } .challenge__photo { height: 240px; } }
+@media (max-width: 639px) { .challenge__list > li { grid-column: 1 / -1; } .challenge__photo { height: 200px; } }
+
+/* the assessment: the question left, its options right, on one card */
+.quiz { margin-top: var(--s-7); }
+.quiz__q { display: grid; gap: var(--s-4); outline-offset: 6px; }
+.quiz__title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); line-height: 1.15; letter-spacing: var(--display-tracking); }
+.quiz__progress { display: flex; gap: var(--s-2); margin-top: var(--s-3); }
+.quiz__progress span { width: 32px; height: 4px; border-radius: 2px; background: var(--line-strong); }
+.quiz__progress span.is-on { background: var(--accent); }
+.quiz__options { border: 0; margin: 0; padding: 0; display: grid; gap: 0; min-width: 0; }
+/* the options as rows on the split line: no inset box, so their text starts on the column's left */
+.quiz__opt { display: flex; align-items: center; gap: var(--s-4); min-height: 72px; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); cursor: pointer; transition: border-color var(--m-in, 150ms) var(--ease); }
+.quiz__opt:hover { border-color: var(--line-strong); }
+.quiz__opt:has(input:checked) { border-color: var(--accent); font-weight: 500; }
+.quiz__opt input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); flex: none; }
+.quiz__nav { display: flex; align-items: center; justify-content: flex-end; gap: var(--s-5); margin-top: var(--s-3); }
+/* the question's nav sits under the question (row 2, left); the options span both rows on the right */
+@media (min-width: 1024px) {
+  .quiz__grid:has(> .quiz__nav--q) { grid-template-rows: auto 1fr; }
+  .quiz__grid > .quiz__q { grid-row: 1; }
+  .quiz__grid > .quiz__options { grid-row: 1 / span 2; }
+  .quiz__grid > .quiz__nav--q { grid-row: 2; grid-column: 1 / span 5; align-self: start; justify-content: flex-start; margin-top: var(--s-6); }
+}
+.quiz__nav .link { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; min-height: 44px; }
+.quiz__result { display: grid; margin: 0; }
+.quiz__result > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.quiz__result dt { color: var(--muted); }
+.quiz__result dd { margin: 0; display: flex; align-items: center; gap: var(--s-4); font-weight: 500; }
+.quiz__meter { display: inline-flex; gap: 3px; }
+.quiz__meter i { width: 14px; height: 6px; border-radius: 2px; background: var(--line-strong); }
+.quiz__meter i.is-on { background: var(--accent); }
+@media (max-width: 1023px) { .quiz__grid { row-gap: var(--s-6); } }
+@media (max-width: 639px) { .quiz__nav { justify-content: space-between; } .quiz__nav .btn { width: auto; } }
+
+/* explore AI by department: the rows choose, the panel beside them shows one department */
+.dept__list { list-style: none; padding: 0; margin: 0; }
+.dept__list > li { display: block; padding: 0; }
+.dept__list > li:first-child .dept__btn { padding-top: 0; }
+.dept__btn { display: grid; gap: 2px; width: 100%; text-align: left; background: none; border: 0; padding: 10px 0; font: inherit; color: var(--ink); cursor: pointer; min-height: 44px; }
+.dept__btn .rows__name { display: flex; align-items: center; gap: var(--s-2); }
+.dept__btn .rows__name::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); opacity: 0; }
+.dept__btn.is-on .rows__name::after { opacity: 1; }
+.dept__line { color: var(--muted); font-size: var(--t-small); }
+.dept__btn:not(.is-on):hover .rows__name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.dept__panel { display: grid; gap: var(--s-5); }
+.dept__panel[hidden] { display: none; }
+.dept__dg { height: 270px; background: var(--surface); border-radius: var(--r-lg); overflow: hidden; }
+.dept__dg .dg { width: 100%; height: 100%; }
+.dept__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-6); margin: 0; }
+.dept__facts dt { font-size: var(--t-label); font-weight: 500; color: var(--muted); margin-bottom: var(--s-2); }
+.dept__facts dd { margin: 0 0 var(--s-1); line-height: 1.5; }
+@media (max-width: 1023px) { .dept__list { grid-column: 1 / -1; } .dept__panels { grid-column: 1 / -1; margin-top: var(--s-6); } }
+@media (max-width: 639px) { .dept__facts { grid-template-columns: minmax(0, 1fr); } .dept__dg { height: 320px; } }
+
+/* insights: one picture height for the row */
+.insight__pic { --p-h: 260px; height: var(--p-h); position: relative; overflow: clip; }
+.insight > .t-label { margin-top: var(--s-5); }
+@media (max-width: 639px) { .insight__pic { --p-h: 200px; } }
+
+/* the enquiry form on the alt ground (the kit's .form sets two fields a row) */
+.book__form { background: var(--surface); padding: var(--s-7); border-radius: var(--r-lg); }
+.book__form textarea { min-height: 96px; }
+@media (max-width: 639px) { .book__form { padding: var(--s-5); } }
+
+/* why EIC: the four principles under the statement */
+.why__list { list-style: none; padding: 0; margin-top: var(--s-9); }
+.why__list h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; margin-bottom: var(--s-2); }
+@media (max-width: 1023px) { .why__list > li { grid-column: span 6; } }
+@media (max-width: 639px) { .why__list { margin-top: var(--s-7); } .why__list > li { grid-column: 1 / -1; } }
+
+/* section heights where stacking or narrower columns make the content taller than its screens */
+@media (max-width: 1279px) { #capabilities .grid.fill { flex: 1 0 auto; } }
+@media (min-width: 640px) and (max-width: 1279px) { #capabilities, #insights { --h: 2; } }
+@media (max-width: 639px) {
+  #capabilities, #departments, #insights, #book { --hm: 2; }
+}
+
+/* the enquiry: one photograph under the heading, level with the form */
+.book__photo { height: 320px; margin-top: var(--s-7); }
+@media (max-width: 639px) { .book__photo { height: 460px; margin-top: var(--s-6); } }
