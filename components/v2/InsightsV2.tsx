@@ -1,6 +1,6 @@
 'use client';
 
-// /v2's insights as a bento: one featured reading tile, two smaller ones and the assessment tile.
+// The insights as a bento: one featured reading tile, two smaller ones and the assessment tile.
 // Choosing a small tile makes it the featured one; the tiles glide to their new places (GSAP Flip).
 // The articles have no pages yet, so a tile features a reading rather than linking to it.
 import { useLayoutEffect, useRef, useState } from 'react';

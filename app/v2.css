@@ -1,5 +1,5 @@
 /* EIC v2: the motion showcase. Every rule is scoped to .v2, a v2- class or a class MotionV2 sets on <html>
-   (v2-live: pins and the sideways track; v2-cursor-on: the cursor and magnets), so / is untouched.
+   (v2-live: pins and the sideways track; v2-cursor-on: the cursor and magnets).
    Without those classes (reduced motion, a phone, no JS) every section is a plain, readable layout. */
 
 /* ---------- global layers outside the smooth wrapper ---------- */
@@ -289,7 +289,7 @@ html.v2-live .v2-approach__pic { position: absolute; inset: 0; aspect-ratio: aut
   .bx__tile--photo:not(.is-big) .bx__cat { font-size: 11px; padding: 3px 8px; margin-bottom: var(--s-2); }
   .bx__go { top: var(--s-3); right: var(--s-3); }
   .bx__cta-title { font-size: 22px; }
-  .v2 #insights { --hm: 1; } /* the bento grows to its content, not to two screens (public/site.css sets 2 for /) */
+  .v2 #insights { --hm: 1; } /* the bento grows to its content, not to two screens (public/site.css sets 2) */
 }
 
 /* ---------- phones with motion: the live layouts, compact enough to pin ---------- */
@@ -306,7 +306,7 @@ html.v2-live .v2-approach__pic { position: absolute; inset: 0; aspect-ratio: aut
   html.v2-live .dx__tabs::-webkit-scrollbar { display: none; }
   html.v2-live .dx__tab { flex: none; }
   html.v2-live :is(.dx__dg, .dx__help .btn) { display: none; }
-  /* public/site.css gives / two phone screens here; v2's compact card needs one, so it can pin */
+  /* public/site.css gives two phone screens here; the compact card needs one, so it can pin */
   html.v2-live .v2 #departments { --hm: 1; }
   html.v2-live .v2 main section#departments { padding: calc(var(--nav) + var(--s-5)) 0 calc(var(--s-5) + var(--bar)); }
   html.v2-live .dx__arrow { display: none; }

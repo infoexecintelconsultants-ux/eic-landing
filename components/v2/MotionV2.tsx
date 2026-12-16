@@ -1,6 +1,6 @@
 'use client';
 
-// All of /v2's motion. Under reduced motion nothing is built and the page is its static layout.
+// All of the homepage's motion. Under reduced motion nothing is built and the page is its static layout.
 // Pins and the sideways track run at every width (html.v2-live sets their layouts, compact on a phone); the cursor and
 // magnets only on a fine pointer. Departments pin only when its card fits the screen.
 // Triggers are created top to bottom so every pin's spacing is counted in the ones after it.
@@ -14,6 +14,8 @@ import { useGSAP } from '@gsap/react';
 gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollSmoother, SplitText, DrawSVGPlugin);
 // a phone's address bar showing and hiding is no reason to measure every pin again
 ScrollTrigger.config({ ignoreMobileResize: true });
+// a phone scrolls ahead of the script: lock a pin a frame early, or the section overshoots and jumps back
+if (ScrollTrigger.isTouch === 1) ScrollTrigger.defaults({ anticipatePin: 1 });
 
 const all = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel) as NodeListOf<T>);
 const one = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
@@ -22,6 +24,7 @@ export default function MotionV2() {
   useGSAP(() => {
     const root = document.documentElement;
     const mm = gsap.matchMedia();
+    let loading = true;
 
     mm.add(
       { motion: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 768px)', fine: '(hover: hover) and (pointer: fine)' },
@@ -31,17 +34,29 @@ export default function MotionV2() {
         const off: (() => void)[] = [];
         let alive = true;
 
-        const smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1.1, effects: wide, smoothTouch: false });
-        off.push(() => smoother.kill());
+        // never on a touch-only screen, not even with smoothTouch off: its scroll proxy turns pins into transforms that shake
+        // behind the native scroll, and after a rebuild (a rotated phone) the departments' snap throws the page to the top
+        const smoother = ScrollTrigger.isTouch === 1 ? null : ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1.1, effects: wide });
+        if (smoother) off.push(() => smoother.kill());
+        else {
+          // the smoother measures again when the content grows (the assessment's result); without it, do so once scrolling rests
+          const ro = new ResizeObserver(() => ScrollTrigger.refresh(true));
+          ro.observe(one('#smooth-content')!);
+          off.push(() => ro.disconnect());
+        }
+        const glide = (to: number | HTMLElement, smooth = true) => {
+          if (smoother) smoother.scrollTo(to, smooth, 'top top');
+          else scrollTo({ top: typeof to === 'number' ? to : (to.closest('.pin-spacer') ?? to).getBoundingClientRect().top + scrollY, behavior: smooth ? 'smooth' : 'instant' });
+        };
 
-        // in-page links glide through the smoother (the skip link keeps its native jump and focus)
+        // in-page links glide (the skip link keeps its native jump and focus)
         const onClick = (e: MouseEvent) => {
           const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="#"]');
           if (!a || a.classList.contains('skip-link') || a.hash.length < 2) return;
           const t = document.getElementById(a.hash.slice(1));
           if (!t) return;
           e.preventDefault();
-          smoother.scrollTo(t, true, 'top top');
+          glide(t);
           history.replaceState(null, '', a.hash);
         };
         document.addEventListener('click', onClick);
@@ -230,7 +245,7 @@ export default function MotionV2() {
             const go = (e: Event) => {
               const i = (e as CustomEvent<number>).detail;
               cur = i;
-              smoother.scrollTo(st.start + ((st.end - st.start) * i) / (n - 1), true);
+              glide(st.start + ((st.end - st.start) * i) / (n - 1));
             };
             dx.addEventListener('dx:go', go);
             off.push(() => dx.removeEventListener('dx:go', go));
@@ -270,6 +285,11 @@ export default function MotionV2() {
 
           // the pins were added after the smoother measured the page: measure everything once more
           ScrollTrigger.refresh();
+
+          // the browser went to the address's #section before the pins made the page longer: go again, but not on a later rebuild
+          const target = loading && document.getElementById(location.hash.slice(1));
+          loading = false;
+          if (target) glide(target, false);
         }
 
         /* ---- cursor and magnetic buttons: a fine pointer only ---- */
