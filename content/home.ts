@@ -7,6 +7,8 @@ export const site = {
   primary: 'Book a consultation',
   // the client's contact address; while empty, the form's failure message offers no email link
   email: '',
+  // the named person for privacy complaints and how to reach them, shown on /privacy once filled in
+  grievance: '',
 };
 
 /* ---------- Enquiry form ---------- */
@@ -16,7 +18,8 @@ export const companySizes = ['1 to 10 people', '11 to 50 people', '51 to 200 peo
 // Stored with every lead. Change the version whenever the words change.
 export const notice = {
   version: '2026-12-16',
-  text: 'We use what you enter here to reply to your enquiry. It is stored with our hosting and database providers, which may be outside India.',
+  enquiry: 'We use what you enter here to reply to your enquiry and confirm it by email. It is stored with our hosting, database and email providers, which may be outside India.',
+  snapshot: 'We use your address to send your answers and this result, and to reply if you write back. They are stored with our hosting, database and email providers, which may be outside India.',
 };
 
 export const capabilities = [
@@ -70,6 +73,9 @@ export const questions: { q: string; dims: Dim[]; options: string[] }[] = [
   { q: 'How much time does your team spend on repetitive tasks?', dims: ['efficiency', 'automation'], options: ['Most of the day', 'Several hours a day', 'An hour or two a day', 'Very little'] },
 ];
 
+/** Raise it whenever a question or an option changes: stored answers are option positions. */
+export const questionsVersion = 1;
+
 export const levels = ['Needs improvement', 'Developing', 'Moderate', 'High'] as const;
 export type Level = (typeof levels)[number];
 
@@ -91,6 +97,34 @@ export function snapshot(answers: number[]): Record<Dim, Level> {
     decisions: toLevel(avg('decisions')),
   };
 }
+
+// What each level means, for the snapshot email. Draft wording: the client has still to approve it.
+export const levelNotes: Record<Dim, Record<Level, string>> = {
+  efficiency: {
+    'Needs improvement': 'Most daily work is done by hand, so growth adds hours as fast as it adds income.',
+    Developing: 'Some work runs on systems, but people still carry much of it by hand.',
+    Moderate: 'Most routine work has a system; the remaining manual steps are worth listing.',
+    High: 'Little of your team’s time goes to manual or repeated work.',
+  },
+  readiness: {
+    'Needs improvement': 'Customer information and tools need to be in one place before AI can help.',
+    Developing: 'The basics are forming: one shared customer record would make AI useful sooner.',
+    Moderate: 'You have enough in place to try AI in one well-chosen process.',
+    High: 'Your data and team are ready for AI in daily work.',
+  },
+  automation: {
+    'Needs improvement': 'Little manual work is left to automate, so look for gains elsewhere.',
+    Developing: 'A few repeated tasks could still be automated.',
+    Moderate: 'Several repeated tasks could be automated, starting with the most frequent.',
+    High: 'Much of the work is manual and repeated, so automation has a lot to give back.',
+  },
+  decisions: {
+    'Needs improvement': 'Decisions rest on memory and instinct, because the numbers are hard to see.',
+    Developing: 'You have numbers, but they arrive late or take work to gather.',
+    Moderate: 'You track performance; the next step is seeing it without preparing it.',
+    High: 'Current numbers are available when you need to decide.',
+  },
+};
 
 /* ---------- Departments ---------- */
 

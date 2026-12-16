@@ -5,6 +5,9 @@ export const launched = Boolean(process.env.SITE_URL);
 if (!launched && process.env.NODE_ENV === 'production') {
   console.warn('SITE_URL is not set: pages are noindex and share images will not load. Set it to the live address to launch.');
 }
+if (launched && !(site.email && site.grievance)) {
+  console.warn('site.email or site.grievance is empty in content/home.ts: the privacy notice names no contact.');
+}
 export const siteUrl = new URL(process.env.SITE_URL || 'http://localhost:3000').origin;
 
 export const title = 'EIC: AI consulting for growing businesses';

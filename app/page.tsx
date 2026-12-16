@@ -312,7 +312,7 @@ export default function Home() {
                 </div>
                 <div className="footer__legal">
                   <span>&copy; 2026 {site.fullName}</span>
-                  <div className="socials" />
+                  <a href="/privacy">Privacy notice</a>
                   <a className="credits" href="/credits">Photographs via Wikimedia Commons</a>
                 </div>
               </div>

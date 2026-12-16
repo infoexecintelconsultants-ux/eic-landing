@@ -5,5 +5,5 @@ export const dynamic = 'force-static';
 
 // Canonical, indexable pages only: /credits is noindex.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${siteUrl}/` }];
+  return [{ url: `${siteUrl}/` }, { url: `${siteUrl}/privacy` }];
 }
