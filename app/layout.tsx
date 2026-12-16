@@ -71,10 +71,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
         <link rel="stylesheet" href="/site.css" />
         <script dangerouslySetInnerHTML={{ __html: guards }} />
-        <link rel="modulepreload" href="/assets/moments/moments.js" />
-        <link rel="modulepreload" href="/assets/moments/lib.js" />
-        <link rel="modulepreload" href="/assets/moments/photo-chapters/moment.js" />
-        <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
       </head>
       <body>
         {children}

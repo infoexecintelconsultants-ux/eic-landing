@@ -1,8 +1,8 @@
 'use client';
 
-// /v2's department explorer: the names as large tabs with a sliding accent bar, and one card per department
+// The department explorer: the names as large tabs with a sliding accent bar, and one card per department
 // (today -> with EIC, the flow with pulses running along it, where AI applies, how EIC helps).
-// The data is content/home.ts, shared with / (whose components/Departments.tsx stays as it is).
+// The data is content/home.ts.
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import gsap from 'gsap';
 import { departments, diagramSpec, site } from '@/content/home';

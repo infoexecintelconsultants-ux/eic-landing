@@ -5,8 +5,18 @@ export const site = {
   fullName: 'Executive Intelligence Consultants',
   tagline: 'Practical AI. Built for growing businesses.',
   primary: 'Book a consultation',
-  // stand-in until the client gives a form service or booking link (system.md, Forms)
-  mailto: 'mailto:hello@eic.example',
+  // the client's contact address; while empty, the form's failure message offers no email link
+  email: '',
+};
+
+/* ---------- Enquiry form ---------- */
+
+export const companySizes = ['1 to 10 people', '11 to 50 people', '51 to 200 people', 'More than 200 people'];
+
+// Stored with every lead. Change the version whenever the words change.
+export const notice = {
+  version: '2026-12-16',
+  text: 'We use what you enter here to reply to your enquiry. It is stored with our hosting and database providers, which may be outside India.',
 };
 
 export const capabilities = [
