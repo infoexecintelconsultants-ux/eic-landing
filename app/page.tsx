@@ -1,7 +1,12 @@
+import type { Metadata } from 'next';
+import Logo from '@/components/Logo';
 import Assessment from '@/components/Assessment';
 import Departments from '@/components/Departments';
 import ScrollFx from '@/components/ScrollFx';
 import { capabilities, insights, principles, site, stages, symptoms } from '@/content/home';
+import { jsonLd } from '@/content/seo';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 /* type: service
    deal: hero split (dealt 3rd: photo and film did not fit a white editorial hero with no film), nav nav-centre,
@@ -25,20 +30,14 @@ const Arrow = () => (
   </svg>
 );
 
-const Logo = () => (
-  <a className="nav__logo" href="#top">
-    <span className="mark" data-mark="stack" aria-hidden="true" />
-    {site.name}
-  </a>
-);
-
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <header className="nav nav--centre">
         <div className="wrap nav__bar">
           <a className="skip-link" href="#top">Skip to content</a>
-          <Logo />
+          <a className="nav__logo" href="#top"><Logo /></a>
           <nav className="nav__links" aria-label="Main">
             <div className="nav__item"><a className="nav__link" href="#why">Our firm</a></div>
             <div className="nav__item">
@@ -304,7 +303,7 @@ export default function Home() {
           <div className="closing__links">
             <div className="grid">
               <div className="span-4 stack-4">
-                <Logo />
+                <a className="nav__logo" href="#top"><Logo /></a>
                 <p className="footer__lede">AI and business transformation consulting</p>
               </div>
               <div className="span-2 footer__col"><h3>Our firm</h3><ul><li><a href="#why">Why EIC</a></li><li><a href="#approach">Our approach</a></li></ul></div>

@@ -1,3 +1,4 @@
+import Logo from '@/components/Logo';
 import type { Metadata } from 'next';
 import Assessment from '@/components/Assessment';
 import DepartmentsV2 from '@/components/v2/DepartmentsV2';
@@ -14,8 +15,8 @@ import './v2.css';
 
 export const metadata: Metadata = {
   title: 'EIC: AI consulting for growing businesses (v2)',
-  description:
-    'Executive Intelligence Consultant helps founders and leadership teams find where AI improves their business, then designs, builds and measures the change.',
+  // same content as /, so search engines credit the homepage; swap if v2 becomes the live page
+  alternates: { canonical: '/' },
 };
 
 const src = (id: string) => `/assets/img/${id}.webp`;
@@ -37,19 +38,12 @@ const Arrow = () => (
   </svg>
 );
 
-const Logo = () => (
-  <a className="nav__logo" href="#top">
-    <span className="mark" data-mark="stack" aria-hidden="true" />
-    {site.name}
-  </a>
-);
-
 export default function HomeV2() {
   const words = capabilities.map((c) => c.name);
   return (
     <>
       <div className="v2-loader" aria-hidden="true">
-        <span className="v2-loader__name"><span className="mark" data-mark="stack" />{site.fullName}</span>
+        <span className="v2-loader__name"><Logo /></span>
         <span className="v2-loader__n">0</span>
       </div>
       <div className="v2-progress" aria-hidden="true" />
@@ -58,7 +52,7 @@ export default function HomeV2() {
       <header className="nav nav--centre">
         <div className="wrap nav__bar">
           <a className="skip-link" href="#top">Skip to content</a>
-          <Logo />
+          <a className="nav__logo" href="#top"><Logo /></a>
           <nav className="nav__links" aria-label="Main">
             <div className="nav__item"><a className="nav__link" href="#why">Our firm</a></div>
             <div className="nav__item"><a className="nav__link" href="#capabilities">Capabilities</a></div>
@@ -129,7 +123,7 @@ export default function HomeV2() {
                     {[0, 1].map((copy) => (
                       <span key={copy} className="v2-marquee__set">
                         {(row ? [...words].reverse() : words).map((w) => (
-                          <span key={w} className="v2-marquee__item">{w}<span className="mark" data-mark="stack" /></span>
+                          <span key={w} className="v2-marquee__item">{w}<Logo mark /></span>
                         ))}
                       </span>
                     ))}
@@ -337,7 +331,7 @@ export default function HomeV2() {
               <div className="closing__links">
                 <div className="grid">
                   <div className="span-4 stack-4">
-                    <Logo />
+                    <a className="nav__logo" href="#top"><Logo /></a>
                     <p className="footer__lede">AI and business transformation consulting</p>
                   </div>
                   <div className="span-2 footer__col"><h3>Our firm</h3><ul><li><a href="#why">Why EIC</a></li><li><a href="#approach">Our approach</a></li></ul></div>

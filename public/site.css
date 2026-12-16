@@ -103,3 +103,10 @@
 /* the enquiry: one photograph under the heading, level with the form */
 .book__photo { height: 320px; margin-top: var(--s-7); }
 @media (max-width: 639px) { .book__photo { height: 460px; margin-top: var(--s-6); } }
+
+/* the client's logo: their navy and blue on light grounds, reversed on the dark ones */
+.logo { display: block; width: auto; height: 48px; color: #10243c; --logo-i: #41678c; }
+.nav__logo .logo { height: 48px; }
+.v2-loader .logo { color: #fff; --logo-i: #8fb3d6; }
+.footer .nav__logo .logo { height: 80px; }
+@media (max-width: 767px) { .nav .nav__logo .logo { height: 40px; } }

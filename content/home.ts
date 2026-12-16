@@ -2,7 +2,7 @@
 
 export const site = {
   name: 'EIC',
-  fullName: 'Executive Intelligence Consultant',
+  fullName: 'Executive Intelligence Consultants',
   tagline: 'Practical AI. Built for growing businesses.',
   primary: 'Book a consultation',
   // stand-in until the client gives a form service or booking link (system.md, Forms)

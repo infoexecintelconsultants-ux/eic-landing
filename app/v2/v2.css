@@ -13,7 +13,8 @@
   }
 }
 @keyframes v2-loader-out { to { opacity: 0; visibility: hidden; } }
-.v2-loader__name { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-lead); padding-bottom: var(--s-3); }
+.v2-loader__name { padding-bottom: var(--s-3); }
+.v2-loader__name .logo { height: clamp(64px, 8vw, 112px); }
 .v2-loader__n { font: 400 clamp(96px, 18vw, 280px)/.8 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 
 .v2-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px; background: var(--p-accent); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
@@ -53,6 +54,8 @@ html.v2-cursor-on .btn { --mx: 0px; --my: 0px; translate: var(--mx) var(--my); }
   position: relative; z-index: 1; margin-top: var(--s-4);
   font-size: clamp(44px, 7.4vw, 132px); line-height: .96; letter-spacing: var(--display-tracking-xl); max-width: 11em;
 }
+/* the line masks reach below the baseline, so g, p and y keep their tails */
+.v2-ln-mask { padding-bottom: .18em; margin-bottom: -.18em; }
 .v2-hero__foot { position: relative; z-index: 1; grid-column: 1 / span 5; align-self: end; display: grid; gap: var(--s-6); }
 .v2-hero__slot { grid-column: 7 / -1; grid-row: 3; margin-top: var(--s-7); min-height: 0; }
 .v2-hero__media { position: relative; height: 100%; overflow: hidden; border-radius: var(--r-lg); }
@@ -96,7 +99,7 @@ html.v2-live .v2-hero__chart {
 .v2-marquee__row--rev { color: var(--muted); }
 .v2-marquee__track, .v2-marquee__set { display: flex; flex: none; }
 .v2-marquee__item { display: inline-flex; align-items: center; gap: .45em; padding-right: .45em; }
-.v2-marquee__item .mark { width: .42em; height: .42em; }
+.v2-marquee__item .logo { width: .42em; height: .42em; }
 
 /* ---------- 3. challenge ---------- */
 .v2 main section.v2-challenge { padding-bottom: var(--s-10); }

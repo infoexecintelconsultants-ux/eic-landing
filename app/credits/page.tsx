@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'EIC: photograph credits',
   description: 'The photographers, licences and source pages of the photographs on the EIC website.',
+  robots: { index: false, follow: true },
 };
 
 // From photos.mjs credits; every photograph is a CC0 stand-in until the client's own arrive.

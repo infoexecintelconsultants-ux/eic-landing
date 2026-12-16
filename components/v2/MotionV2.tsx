@@ -78,9 +78,9 @@ export default function MotionV2() {
 
         function build() {
           /* ---- 1. hero: the headline assembles; the photograph opens as the hero pins ---- */
-          const h1 = SplitText.create('.v2-hero__h1', { type: 'lines,chars', mask: 'lines' });
+          const h1 = SplitText.create('.v2-hero__h1', { type: 'lines,chars', mask: 'lines', linesClass: 'v2-ln' });
           intro
-            .from(h1.chars, { yPercent: 110, duration: 1, ease: 'power4.out', stagger: 0.016 }, '-=0.35')
+            .from(h1.chars, { yPercent: 135, duration: 1, ease: 'power4.out', stagger: 0.016 }, '-=0.35')
             .from('.v2-hero__foot > *', { y: 28, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1 }, '<0.35')
             .from('.v2-hero__media > img', { scale: 1.3, duration: 1.8, ease: 'power3.out' }, '<-0.4')
             .from('.v2-hero__line', { drawSVG: '0%', duration: 1.4, ease: 'power2.inOut' }, '<0.5')
@@ -239,8 +239,8 @@ export default function MotionV2() {
           /* ---- reveals used through the rest of the page (made after the pins, so their places count them) ---- */
           all('.v2-lines').forEach((h) => {
             SplitText.create(h, {
-              type: 'lines', mask: 'lines', autoSplit: true,
-              onSplit: (self) => gsap.from(self.lines, { yPercent: 105, duration: 0.9, ease: 'power3.out', stagger: 0.09, scrollTrigger: { trigger: h, start: 'top 88%', once: true } }),
+              type: 'lines', mask: 'lines', linesClass: 'v2-ln', autoSplit: true,
+              onSplit: (self) => gsap.from(self.lines, { yPercent: 130, duration: 0.9, ease: 'power3.out', stagger: 0.09, scrollTrigger: { trigger: h, start: 'top 88%', once: true } }),
             });
           });
           all('.v2-rise').forEach((g) => {
@@ -262,7 +262,7 @@ export default function MotionV2() {
           const giant = SplitText.create('.v2-giant', { type: 'chars' });
           gsap.from(giant.chars, {
             yPercent: 100, ease: 'none', stagger: 0.12,
-            scrollTrigger: { trigger: '.v2-giant', start: 'top bottom', end: 'top 55%', scrub: true },
+            scrollTrigger: { trigger: '.v2-giant', start: 'top bottom', end: 'clamp(top 55%)', scrub: true },
           });
 
           /* ---- the page's progress along the top ---- */

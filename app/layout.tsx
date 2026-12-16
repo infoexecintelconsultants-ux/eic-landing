@@ -1,17 +1,30 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-
-const title = 'EIC: AI consulting for growing businesses';
-const description =
-  'Executive Intelligence Consultant helps founders and leadership teams find where AI improves their business, then designs, builds and measures the change.';
+import { site } from '@/content/home';
+import { description, launched, siteUrl, title } from '@/content/seo';
 
 const ogDescription = 'Practical AI, built for growing businesses: strategy, automation and decision intelligence in four stages.';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title,
   description,
-  icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
-  // canonical waits for the client's domain (system.md, Head)
+  // each page sets its own canonical: one set here would be inherited by every page
+  openGraph: {
+    type: 'website',
+    siteName: site.name,
+    title,
+    description: ogDescription,
+    url: '/',
+    images: [{ url: '/share.jpg', width: 1200, height: 630, type: 'image/jpeg', alt: 'EIC: AI consulting for growing businesses, beside a glass office tower seen from below' }],
+  },
+  twitter: { card: 'summary_large_image' },
+  robots: launched ? { 'max-image-preview': 'large' } : { index: false },
+  icons: {
+    // Google Search does not list SVG as a favicon format, so the .ico comes first
+    icon: [{ url: '/favicon.ico', sizes: '48x48' }, { url: '/favicon.svg', type: 'image/svg+xml' }],
+    apple: '/apple-icon.png',
+  },
   other: { 'site-kind': 'other', 'page-type': 'service' },
 };
 
@@ -46,12 +59,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-motion="" suppressHydrationWarning>
       <head>
-        {/* share tags by hand: og:image stays relative until the client's domain is known */}
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={ogDescription} />
-        <meta property="og:image" content="share.jpg" />
-        <meta name="twitter:card" content="summary_large_image" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
