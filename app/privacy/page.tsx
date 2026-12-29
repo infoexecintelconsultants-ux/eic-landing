@@ -44,7 +44,7 @@ export default function Privacy() {
           <p>Until an enquiry is sent, what you type stays in your own browser tab, so that a reload does not lose it.</p>
 
           <h2>How long we keep it</h2>
-          <p>We keep it while we are in touch with you about it, or until you ask us to delete it.</p>
+          <p>We delete what you send from our website database 24 months after the last form you sent us, or sooner if you ask. An assessment finished without giving an address is deleted after 24 months.</p>
 
           <h2>Your choices</h2>
           <p>To see, correct or delete what we hold about you, or to withdraw your consent, {contact}. Use the same email address you gave us, so that we can find it.</p>

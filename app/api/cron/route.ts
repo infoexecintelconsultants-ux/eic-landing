@@ -16,9 +16,21 @@ export async function GET(request: Request) {
   // the run at 09:00 in India (03:30 UTC)
   if (new Date().getUTCHours() === 3) await summary();
 
+  await purge();
+
   // a monitor that expects this call warns the team when the timer itself stops
   if (process.env.HEARTBEAT_URL) await fetch(process.env.HEARTBEAT_URL, { signal: AbortSignal.timeout(5000) }).catch(() => {});
   return new Response('ok');
+}
+
+/** Deletes for good what the privacy page says we no longer keep: change the 24 months in both places. */
+async function purge() {
+  // counted from the last form each address sent; the emails go with the lead
+  await pool.query(
+    `delete from leads l where created_at < now() - interval '24 months'
+       and not exists (select 1 from leads n where lower(n.email) = lower(l.email) and n.created_at >= now() - interval '24 months')`);
+  await pool.query(
+    `delete from assessments a where created_at < now() - interval '24 months' and not exists (select 1 from leads where assessment_id = a.id)`);
 }
 
 /** Sent every day, quiet ones too: a missing summary means something is broken. References only, no personal data. */
