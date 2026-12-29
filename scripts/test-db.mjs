@@ -27,7 +27,7 @@ export const good = {
 };
 export const snap = {
   kind: 'assessment', submission_id: 'b1c2d3e4-5d7e-4c7e-9d1a-2f6f0a1b2c3d', email: 'asha@example.com',
-  assessment_id: 'a5c9f0e1-5d7e-4c7e-9d1a-2f6f0a1b2c3d', answers: '0,2,2,1,0', source_page: '/',
+  assessment_id: 'a5c9f0e1-5d7e-4c7e-9d1a-2f6f0a1b2c3d', answers: '1,0,3,0,1', questions_version: '2', source_page: '/',
 };
 export const post = (handler, fields, accept = 'application/json') => {
   const body = new FormData();

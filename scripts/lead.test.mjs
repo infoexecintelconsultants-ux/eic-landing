@@ -122,8 +122,8 @@ test('the emailed assessment is stored with levels worked out by the server', as
   const [lead] = await rows();
   assert.deepEqual([lead.kind, lead.email, lead.name, lead.assessment_id], ['assessment', snap.email, null, snap.assessment_id]);
   const [a] = await sql('select * from assessments');
-  assert.deepEqual(a.answers, [0, 2, 2, 1, 0]);
-  assert.deepEqual([a.efficiency, a.readiness, a.automation, a.decisions], ['Needs improvement', 'Developing', 'High', 'Moderate']);
+  assert.deepEqual([a.answers, a.questions_version], [[1, 0, 3, 0, 1], 2]);
+  assert.deepEqual([a.efficiency, a.readiness, a.automation, a.decisions], ['Needs improvement', 'Moderate', 'High', 'Developing']);
 });
 
 test('an assessment completed first and emailed later stays one assessment', async () => {
@@ -143,8 +143,17 @@ for (const answers of ['', '0,1,2', '0,1,2,3,4', 'a,b,c,d,e', '0,0,0,0,1.5', und
   });
 }
 
+test('answers from an older set of questions are never scored as the new ones', async () => {
+  const old = { assessment_id: snap.assessment_id, answers: '0,2,2,1,0' };
+  assert.equal((await post(assess, old)).status, 400);
+  assert.equal((await send({ ...snap, ...old, questions_version: undefined })).status, 400);
+  assert.equal((await send({ ...good, ...old })).status, 201);
+  assert.equal((await rows())[0].assessment_id, null);
+  assert.equal((await sql('select * from assessments')).length, 0);
+});
+
 test('an enquiry sent with a snapshot is linked to it', async () => {
-  await send({ ...good, assessment_id: snap.assessment_id, answers: snap.answers });
+  await send({ ...good, assessment_id: snap.assessment_id, answers: snap.answers, questions_version: '2' });
   assert.equal((await rows())[0].assessment_id, snap.assessment_id);
 });
 

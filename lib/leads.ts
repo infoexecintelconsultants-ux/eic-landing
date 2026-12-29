@@ -21,6 +21,8 @@ const page = (form: FormData) => line(form, 'source_page').slice(0, 500) || null
 export function readSnapshot(form: FormData): Snapshot | null {
   const id = line(form, 'assessment_id');
   const given = line(form, 'answers');
+  // a tab opened before the questions changed sends no version or an old one: its answers are never scored
+  if (line(form, 'questions_version') !== String(questionsVersion)) return null;
   if (!UUID.test(id) || !/^\d(,\d)*$/.test(given)) return null;
   const answers = given.split(',').map(Number);
   try {

@@ -1,11 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { dims, levels, questions, snapshot, type Level } from '@/content/home';
+import { dims, nextSteps, questions, questionsVersion, snapshot } from '@/content/home';
 import { newId } from '@/lib/new-id';
 import SnapshotForm from './SnapshotForm';
-
-const meter = (l: Level) => levels.indexOf(l) + 1;
 
 export default function Assessment() {
   const [answers, setAnswers] = useState<(number | undefined)[]>(() => questions.map(() => undefined));
@@ -15,6 +13,7 @@ export default function Assessment() {
   const [id, setId] = useState('');
   const done = step === questions.length;
   const result = done ? snapshot(answers as number[]) : null;
+  const next = done ? nextSteps(answers as number[]) : null;
 
   // counts the assessment without a name; the visitor's result never waits for it
   useEffect(() => {
@@ -24,6 +23,7 @@ export default function Assessment() {
     const body = new FormData();
     body.set('assessment_id', newest);
     body.set('answers', answers.join(','));
+    body.set('questions_version', String(questionsVersion));
     body.set('source_page', location.pathname + location.search);
     fetch('/api/assessment', { method: 'POST', body, keepalive: true }).catch(() => {});
   }, [done]); // once for each finished assessment: its answers cannot change any more
@@ -36,14 +36,14 @@ export default function Assessment() {
   };
 
   const sendSnapshot = () => {
-    if (!result) return;
-    const text = `My EIC snapshot: ${dims.map((d) => `${d.label}: ${result[d.id]}`).join('; ')}.`;
+    if (!result || !next) return;
+    const text = `My EIC snapshot: ${next.start}. ${dims.map((d) => `${d.label}: ${result[d.id]}`).join('; ')}.`;
     const field = document.getElementById('f-challenge') as HTMLTextAreaElement | null;
     if (!field) return;
     // a second snapshot replaces the first, so the words and the linked answers always agree
     const own = field.value.replace(/\s*My EIC snapshot: .*\.$/m, '');
     field.value = own ? `${own}\n\n${text}` : text;
-    for (const [name, value] of [['assessment_id', id], ['answers', answers.join(',')]]) {
+    for (const [name, value] of [['assessment_id', id], ['answers', answers.join(',')], ['questions_version', String(questionsVersion)]]) {
       const hidden = field.form?.elements.namedItem(name);
       if (hidden instanceof HTMLInputElement) hidden.value = value;
     }
@@ -87,22 +87,20 @@ export default function Assessment() {
       ) : (
         <div className="grid grid--top quiz__grid">
           <div className="quiz__q span-5" ref={head} tabIndex={-1}>
-            <p className="t-label muted">Your result</p>
-            <p className="quiz__title">Your business intelligence snapshot</p>
-            <p>An indicative self-assessment, not a formal audit. The next step is a consultation on where your business can improve.</p>
+            <p className="t-label muted">Your starting point</p>
+            <p className="quiz__title">{next!.start}</p>
+            <p>A directional result, not a guaranteed return or a validated maturity score.</p>
             <p className="t-small muted">We keep the answers without your name, to see how businesses compare.</p>
           </div>
           <div className="span-6 start-7">
+            <ol className="quiz__steps">
+              {next!.steps.map((s) => <li key={s}>{s}</li>)}
+            </ol>
             <dl className="quiz__result">
               {dims.map((d) => (
                 <div key={d.id}>
                   <dt>{d.label}</dt>
-                  <dd>
-                    <span>{result![d.id]}</span>
-                    <span className="quiz__meter" aria-hidden="true">
-                      {levels.map((_, i) => <i key={i} className={i < meter(result![d.id]) ? 'is-on' : undefined} />)}
-                    </span>
-                  </dd>
+                  <dd>{result![d.id]}</dd>
                 </div>
               ))}
             </dl>

@@ -66,27 +66,32 @@ export const dims: { id: Dim; label: string }[] = [
 ];
 
 // Each answer scores 0 (least developed) to 3 (most developed); `dims` names what the question feeds.
+// The first question feeds nothing: it picks the suggested starting point.
 export const questions: { q: string; dims: Dim[]; options: string[] }[] = [
-  { q: 'How much of your business operations are still manual?', dims: ['efficiency', 'automation'], options: ['Almost all of it', 'More than half', 'About a quarter', 'Very little'] },
-  { q: 'How do you currently manage customer information?', dims: ['readiness', 'decisions'], options: ['Email and memory', 'Spreadsheets', 'A CRM, partly used', 'A CRM the whole team uses'] },
-  { q: 'How do you track business performance?', dims: ['decisions'], options: ['Not formally', 'Monthly spreadsheets', 'A dashboard updated by hand', 'Dashboards that update themselves'] },
-  { q: 'Are you currently using AI in your business?', dims: ['readiness'], options: ['Not yet', 'A few people try tools', 'In one or two processes', 'Across several teams'] },
-  { q: 'How much time does your team spend on repetitive tasks?', dims: ['efficiency', 'automation'], options: ['Most of the day', 'Several hours a day', 'An hour or two a day', 'Very little'] },
+  { q: 'What matters most to your business this year?', dims: [], options: ['Clearer decisions', 'Less manual work', 'More sales and repeat customers', 'Better control of costs and cash'] },
+  { q: 'How much of your daily work is still manual?', dims: ['efficiency', 'automation'], options: ['Almost all of it', 'More than half', 'About a quarter', 'Very little'] },
+  { q: 'How easily can you get the numbers you need?', dims: ['decisions', 'readiness'], options: ['Rarely available', 'Collected by hand', 'In regular reports', 'Current whenever needed'] },
+  { q: 'How well do your business systems work together?', dims: ['efficiency', 'decisions'], options: ['Not connected', 'Files moved by hand', 'Some connected', 'Mostly connected'] },
+  { q: 'How is your team using AI today?', dims: ['readiness'], options: ['Not yet', 'A few people try tools', 'In one or two processes', 'Across several teams'] },
 ];
 
 /** Raise it whenever a question or an option changes: stored answers are option positions. */
-export const questionsVersion = 1;
+export const questionsVersion = 2;
 
 export const levels = ['Needs improvement', 'Developing', 'Moderate', 'High'] as const;
 export type Level = (typeof levels)[number];
 
 const toLevel = (avg: number): Level => levels[avg < 1 ? 0 : avg < 1.75 ? 1 : avg < 2.5 ? 2 : 3];
 
-/** answers[i] is the chosen option index (0-3) for questions[i]. */
-export function snapshot(answers: number[]): Record<Dim, Level> {
+function needAllAnswers(answers: number[]) {
   if (answers.length !== questions.length || answers.some((a) => !Number.isInteger(a) || a < 0 || a > 3)) {
     throw new Error('snapshot needs one answer from 0 to 3 for each question');
   }
+}
+
+/** answers[i] is the chosen option index (0-3) for questions[i]. */
+export function snapshot(answers: number[]): Record<Dim, Level> {
+  needAllAnswers(answers);
   const sum: Record<Dim, number[]> = { efficiency: [], readiness: [], automation: [], decisions: [] };
   questions.forEach((q, i) => q.dims.forEach((d) => sum[d].push(answers[i])));
   const avg = (d: Dim) => sum[d].reduce((a, b) => a + b, 0) / sum[d].length;
@@ -99,6 +104,30 @@ export function snapshot(answers: number[]): Record<Dim, Level> {
   };
 }
 
+// Suggested next steps: one for the priority (question 1), one for the weakest of questions 2 to 5, one for everybody.
+const starts: [start: string, step: string][] = [
+  ['Start with visibility', 'List the five numbers you need every week and where each one lives today.'],
+  ['Start with one repeated task', 'Choose one task your team repeats every day and note how long it takes.'],
+  ['Start with your customer information', 'Bring customer records and purchases into one place before adding tools.'],
+  ['Start with cash and cost visibility', 'Bring revenue, costs and outstanding payments into one regular view.'],
+];
+const gapSteps = [
+  'Map one manual process from start to end before choosing a tool.',
+  'Agree who records each number and where, so reports can be trusted.',
+  'List the systems that should share data and the files people move by hand.',
+  'Try AI on one low-risk task, with a person checking the result.',
+];
+
+/** A direction, not a score. A tie between weak answers takes the earlier question. */
+export function nextSteps(answers: number[]): { start: string; steps: string[] } {
+  needAllAnswers(answers);
+  const [start, first] = starts[answers[0]];
+  const gaps = answers.slice(1);
+  const low = Math.min(...gaps);
+  const second = low === 3 ? 'Choose one measure to improve next and review it each month.' : gapSteps[gaps.indexOf(low)];
+  return { start, steps: [first, second, 'Decide how you will measure the improvement before you build anything.'] };
+}
+
 // What each level means, for the snapshot email. Draft wording: the client has still to approve it.
 export const levelNotes: Record<Dim, Record<Level, string>> = {
   efficiency: {
@@ -108,8 +137,8 @@ export const levelNotes: Record<Dim, Record<Level, string>> = {
     High: 'Little of your team’s time goes to manual or repeated work.',
   },
   readiness: {
-    'Needs improvement': 'Customer information and tools need to be in one place before AI can help.',
-    Developing: 'The basics are forming: one shared customer record would make AI useful sooner.',
+    'Needs improvement': 'Business data needs to be easy to reach before AI can help.',
+    Developing: 'The basics are forming: one reliable source of data would make AI useful sooner.',
     Moderate: 'You have enough in place to try AI in one well-chosen process.',
     High: 'Your data and team are ready for AI in daily work.',
   },

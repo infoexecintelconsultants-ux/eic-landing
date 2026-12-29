@@ -8,7 +8,7 @@ import { sendLead, type Answer } from '@/lib/send-lead';
 // The kit (public/assets/system.js) checks the fields; this component sends them to /api/lead.
 // What the visitor types stays in this tab until it is stored, so a failed send or a reload loses nothing.
 const KEY = 'eic-enquiry';
-const SNAPSHOT = ['assessment_id', 'answers']; // filled by the assessment's "Discuss it with us"
+const SNAPSHOT = ['assessment_id', 'answers', 'questions_version']; // filled by the assessment's "Discuss it with us"
 type Draft = { fields: Record<string, string>; attempt?: { id: string; fields: string } };
 
 const keep = (draft: Draft | null) => {

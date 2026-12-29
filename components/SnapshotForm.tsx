@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { notice } from '@/content/home';
+import { notice, questionsVersion } from '@/content/home';
 import { newId } from '@/lib/new-id';
 import { sendLead, type Answer } from '@/lib/send-lead';
 
@@ -26,6 +26,7 @@ export default function SnapshotForm({ assessmentId, answers }: { assessmentId: 
     body.set('submission_id', attempt.current.id);
     body.set('assessment_id', assessmentId);
     body.set('answers', answers.join(','));
+    body.set('questions_version', String(questionsVersion));
     setStatus({ kind: 'busy' });
     setStatus(await sendLead(body));
     busy.current = false;

@@ -75,13 +75,15 @@ test('the snapshot email shows the four levels and the answers in our own words'
   await queued(snap);
   await sendDue();
   const mail = sent.find((m) => m.to[0] === snap.email);
-  for (const v of ['Operational efficiency', 'Needs improvement', 'Developing', 'High', 'Moderate', 'Almost all of it', 'not a formal audit']) assert.ok(mail.text.includes(v) && mail.html.includes(v), v);
+  for (const v of ['Operational efficiency', 'Needs improvement', 'Developing', 'High', 'Moderate', 'Almost all of it', 'not a guaranteed return',
+    'Start with one repeated task', 'Choose one task your team repeats every day and note how long it takes.',
+    'Map one manual process from start to end before choosing a tool.', 'Decide how you will measure the improvement before you build anything.']) assert.ok(mail.text.includes(v) && mail.html.includes(v), v);
   assert.match(sent.find((m) => m.to[0] === 'team@example.in').subject, /^New assessment: asha@example.com \[#1001\]$/);
 });
 
 test('a linked snapshot is in the enquiry alert', async (t) => {
   const { sent } = network(t);
-  await queued({ ...good, assessment_id: snap.assessment_id, answers: snap.answers });
+  await queued({ ...good, assessment_id: snap.assessment_id, answers: snap.answers, questions_version: '2' });
   await sendDue();
   assert.match(sent[0].text, /Almost all of it/);
 });

@@ -47,13 +47,12 @@
   .quiz__grid > .quiz__nav--q { grid-row: 2; grid-column: 1 / span 5; align-self: start; justify-content: flex-start; margin-top: var(--s-6); }
 }
 .quiz__nav .link { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; min-height: 44px; }
+.quiz__steps { list-style: decimal; padding-left: 1.2em; margin: 0 0 var(--s-6); font-size: var(--t-lead); }
+.quiz__steps li + li { margin-top: var(--s-3); }
 .quiz__result { display: grid; margin: 0; }
 .quiz__result > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
 .quiz__result dt { color: var(--muted); }
-.quiz__result dd { margin: 0; display: flex; align-items: center; gap: var(--s-4); font-weight: 500; }
-.quiz__meter { display: inline-flex; gap: 3px; }
-.quiz__meter i { width: 14px; height: 6px; border-radius: 2px; background: var(--line-strong); }
-.quiz__meter i.is-on { background: var(--accent); }
+.quiz__result dd { margin: 0; font-weight: 500; text-align: right; }
 .quiz__mail { display: grid; gap: var(--s-3); margin-top: var(--s-6); }
 .quiz__mail:focus, .quiz__mail p:focus { outline: none; }
 .quiz__mail label { font-weight: 500; }

@@ -1,4 +1,4 @@
-import { dims, levelNotes, questions, site } from '../content/home.ts';
+import { dims, levelNotes, nextSteps, questions, site } from '../content/home.ts';
 import type { Lead, Snapshot } from './leads.ts';
 
 export type Message = { subject: string; html: string; text: string };
@@ -45,8 +45,12 @@ export function confirmationMessage(ref: number, lead: Lead, snapshot: Snapshot 
     site.fullName,
   ];
   if (lead.kind === 'assessment' && snapshot) {
+    const next = nextSteps(snapshot.answers);
     return message('Your business intelligence snapshot', [
-      'Here is the result of your self-assessment. It is indicative, not a formal audit.',
+      'Here is the result of your self-assessment. It is a direction, not a guaranteed return or a validated maturity score.',
+      ['Starting point', next.start],
+      ...next.steps.map((s, i): [string, string] => [`Step ${i + 1}`, s]),
+      'Where you are today',
       ...dims.map((d): [string, string] => [d.label, `${snapshot.levels[d.id]}. ${levelNotes[d.id][snapshot.levels[d.id]]}`]),
       'Your answers',
       ...answers(snapshot),
