@@ -9,14 +9,10 @@ export const metadata: Metadata = {
 // From photos.mjs credits; every photograph is a CC0 stand-in until the client's own arrive.
 const credits: [string, string][] = [
   ['Glass_building_(Unsplash).jpg', 'Verne Ho'],
-  ['Taking_notes_with_a_pencil_(Unsplash).jpg', 'Thought Catalog'],
-  ['White_work_table_with_notes,_smartphone_and_laptop_(Unsplash).jpg', 'JESHOOTS.COM'],
-  ['Businessman_working_and_writing_notes_in_office_(Unsplash).jpg', 'JESHOOTS.COM'],
-  ['Ruler_and_laptop_on_a_desk_(Unsplash).jpg', 'Oli Dale'],
-  ['Typing_on_a_laptop_(Unsplash).jpg', 'Simon Hattinga Verschure'],
-  ['Desktop_with_laptop_and_calculator_(Unsplash).jpg', 'Unknown author'],
-  ['Gray_skyscraper_facade_(Unsplash).jpg', 'Mike Wilson'],
   ['Angular_modern_architecture_(Unsplash).jpg', 'Mihail Ribkin'],
+  ['Lone_office_worker_(Unsplash).jpg', 'Jadon Barnes'],
+  ['Gray_skyscraper_facade_(Unsplash).jpg', 'Mike Wilson'],
+  ['White_work_table_with_notes,_smartphone_and_laptop_(Unsplash).jpg', 'JESHOOTS.COM'],
   ['White_architecture_concept_(Unsplash).jpg', 'Tobias van Schneider'],
 ];
 

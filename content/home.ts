@@ -3,10 +3,12 @@
 export const site = {
   name: 'EIC',
   fullName: 'Executive Intelligence Consultants',
-  tagline: 'Practical AI. Built for growing businesses.',
-  primary: 'Book a consultation',
+  primary: 'Book a Consultation',
   // the client's contact address; while empty, the form's failure message offers no email link
   email: '',
+  // shown in the footer only once filled in
+  phone: '',
+  location: '',
   // the named person for privacy complaints and how to reach them, shown on /privacy once filled in
   grievance: '',
 };
@@ -21,38 +23,36 @@ export const notice = {
 };
 
 export const capabilities = [
-  { name: 'AI strategy and advisory', line: 'Find where AI creates real value in your business.' },
-  { name: 'AI readiness and discovery', line: 'Workshops that show how ready your teams and data are.' },
-  { name: 'Intelligent workflow automation', line: 'Take repetitive work out of daily operations.' },
-  { name: 'Custom AI agents and copilots', line: 'Assistants built around your own processes.' },
-  { name: 'Data and decision intelligence', line: 'Turn business information into decisions.' },
-  { name: 'Fractional AI consulting', line: 'Senior AI advice without a full-time executive hire.' },
+  { name: 'AI advisory & strategy', line: 'Identify high-value opportunities, assess readiness and define a practical roadmap aligned with your business goals.' },
+  { name: 'Business intelligence & analytics', line: 'Connect business data and build reporting, analytics and decision-support solutions that help leaders act with clarity.' },
+  { name: 'Intelligent automation', line: 'Reduce repetitive work and connect workflows across business systems, with appropriate human oversight.' },
+  { name: 'Custom AI solutions', line: 'Design and implement tailored copilots, AI assistants and agents for defined business use cases.' },
+  { name: 'AI governance & readiness', line: 'Assess data quality, access, risk and adoption needs to support responsible AI implementation.' },
+  { name: 'Fractional AI consulting', line: 'Access ongoing strategic and technical guidance without building a full in-house AI team.' },
 ];
 
 /** The consultation form's "Area of interest" list, which the server also checks. */
 export const interests = [...capabilities.map((c) => c.name), 'Not sure yet'];
 
-export const symptoms = [
-  { name: 'Business data typed by hand', line: 'Orders, invoices and reports re-typed between tools.' },
-  { name: 'Customer information in pieces', line: 'Spread across inboxes, spreadsheets and memory.' },
-  { name: 'Business reports that arrive late', line: 'Decisions made on last month’s numbers.' },
-  { name: 'Skilled staff on routine business tasks', line: 'Hours a week spent copying and pasting.' },
+export const challenges = [
+  { name: 'Disconnected systems', line: 'Customer and business information spread across tools.' },
+  { name: 'Manual processes', line: 'Orders, invoices and reports re-typed by hand.' },
+  { name: 'Delayed insights', line: 'Decisions made on last month’s numbers.' },
+  { name: 'Growing operational complexity', line: 'More people, customers and data than your systems were set up for.' },
 ];
 
 export const stages = [
-  { title: 'Discover the challenges', line: 'We map how your business runs today: the processes, the data and where the time goes.', img: 'photo-f61740079', alt: 'A person writing notes in a notebook beside an open laptop on a white desk', w: 1280, h: 853 },
-  { title: 'Design the plan', line: 'We choose the changes worth making first and plan them with your team.', img: 'photo-f61681597', alt: 'A spiral notebook, a pencil and a steel ruler beside a laptop and a white mug', w: 1280, h: 853 },
-  { title: 'Implement the solutions', line: 'We build and roll out each solution inside the tools your team already uses.', img: 'photo-f61684324', alt: 'Hands typing on a laptop keyboard at a dark desk', w: 1280, h: 853 },
-  { title: 'Measure the results', line: 'We track every change against the goals agreed in Discover and report what moved.', img: 'photo-f61684735', alt: 'A calculator, a notebook and a laptop on a grey desk in low window light', w: 1280, h: 962 },
+  { name: 'Discover', line: 'Understand business objectives, workflows, data and constraints.' },
+  { name: 'Design', line: 'Prioritize use cases, define success measures and agree the solution roadmap.' },
+  { name: 'Implement', line: 'Build, integrate, test and deploy with stakeholder involvement.' },
+  { name: 'Measure', line: 'Review agreed outcomes, adoption and opportunities for improvement.' },
 ];
 
-// From the SOP: business-first advisory, structured problem-solving, practical guidance, measurable outcomes.
-export const principles = [
-  { name: 'Business first', line: 'Your goals and operations set the agenda before any tool is named.' },
-  { name: 'A structured consulting method', line: 'One framework, four stages, the same method on every engagement.' },
-  { name: 'Practical AI solutions', line: 'Plain language, no jargon, solutions your team can run.' },
-  { name: 'Measured results', line: 'Each change is checked against the goal it was meant to move.' },
-];
+/* ---------- Leadership ---------- */
+
+// Only people who approved their own entry, with a real photograph. The block stays off the page while this is empty.
+export type Leader = { name: string; title: string; bio: string; experience: string; expertise: string[]; img: string; alt: string };
+export const leaders: Leader[] = [];
 
 /* ---------- Assessment ---------- */
 
@@ -160,57 +160,57 @@ export const levelNotes: Record<Dim, Record<Level, string>> = {
 
 export const departments = [
   {
-    id: 'sales', name: 'Sales', line: 'Lead qualification, sales intelligence and follow-ups.',
+    id: 'sales', name: 'Sales', line: 'Lead qualification, pipeline visibility and follow-up automation.',
     challenges: ['Leads go cold while the team chases the wrong ones.', 'Follow-ups depend on someone remembering.'],
-    applications: ['Lead qualification and scoring', 'Sales intelligence on accounts and deals', 'Follow-ups drafted and scheduled'],
+    applications: ['Lead qualification and scoring', 'A live view of the pipeline', 'Follow-ups drafted and scheduled'],
     improvements: ['Faster replies to new leads', 'More time with buyers who are ready'],
     help: 'We map your pipeline, then set up scoring and follow-ups in the CRM you already use.',
     diagram: { input: ['New leads', 'ui:inbox', 'Web, email, events'], core: ['Lead scoring', 'ui:target'], lanes: [['Hot leads to sales', 'ui:user-check', 'Ranked by fit'], ['Follow-up drafted', 'ui:mail', 'Waits for review'], ['Pipeline report', 'ui:chart-column', 'For the team']] },
   },
   {
-    id: 'marketing', name: 'Marketing', line: 'Campaign intelligence, content workflows and customer insights.',
-    challenges: ['Campaign results arrive too late to change course.', 'Content takes days to produce and approve.'],
-    applications: ['Campaign intelligence across channels', 'Content workflows with review steps', 'Customer insight from feedback and data'],
-    improvements: ['Budget moved to what works sooner', 'More content from the same team'],
-    help: 'We connect your channel data and build the content workflow around your brand rules.',
-    diagram: { input: ['Channel data', 'ui:megaphone', 'Ads, email, web'], core: ['Campaign view', 'ui:gauge'], lanes: [['Spend shifted', 'ui:trending-up', 'To what converts'], ['Draft for review', 'ui:pen-line', 'On brand'], ['Customer themes', 'ui:messages-square', 'From feedback']] },
+    id: 'marketing', name: 'Marketing', line: 'Campaign insights, segmentation and customer retention.',
+    challenges: ['Campaign results arrive too late to change course.', 'Every customer gets the same message.'],
+    applications: ['Campaign insights across channels', 'Customer segments from purchase history', 'Retention reminders for customers due to return'],
+    improvements: ['Budget moved to what works sooner', 'Messages that fit the customer'],
+    help: 'We connect your channel and purchase data, then set up segments and reminders around your brand rules.',
+    diagram: { input: ['Channel data', 'ui:megaphone', 'Ads, email, orders'], core: ['Campaign view', 'ui:gauge'], lanes: [['Spend shifted', 'ui:trending-up', 'To what converts'], ['Customer segments', 'ui:users', 'By purchase'], ['Reminder drafted', 'ui:pen-line', 'For review']] },
   },
   {
-    id: 'hr', name: 'Human resources', line: 'Recruitment workflows and employee support.',
-    challenges: ['Hiring means stacks of CVs read by hand.', 'The same policy questions, answered again and again.'],
-    applications: ['Recruitment workflows for screening and scheduling', 'An employee assistant for policy questions', 'Onboarding checklists that run themselves'],
-    improvements: ['Shorter time to hire', 'HR time back for people work'],
-    help: 'We design each workflow with your HR team and keep every hiring decision with a person.',
-    diagram: { input: ['Applications', 'ui:file-user', 'Every open role'], core: ['Screening', 'ui:list-checks'], lanes: [['Shortlist ready', 'ui:users', 'For the manager'], ['Interview booked', 'ui:calendar-check', 'In both diaries'], ['Policy answered', 'ui:book-open', 'From the handbook']] },
+    id: 'finance', name: 'Finance', line: 'Revenue, expense, receivables and cash-flow visibility.',
+    challenges: ['Cash position is pieced together by hand.', 'Overdue invoices are noticed late.'],
+    applications: ['Revenue and expense views by month', 'Receivables tracking with overdue flags', 'Cash-flow view from your own books'],
+    improvements: ['A clearer view of cash', 'Overdue payments seen sooner'],
+    help: 'We connect your accounting data and build the revenue, receivables and cash-flow views your leaders read.',
+    diagram: { input: ['Accounting data', 'ui:receipt', 'Your books'], core: ['Finance view', 'ui:database'], lanes: [['Cash-flow view', 'ui:chart-line', 'By month'], ['Overdue flagged', 'ui:flag', 'For follow-up'], ['Monthly report', 'ui:file-chart-column', 'For leaders']] },
   },
   {
-    id: 'finance', name: 'Finance', line: 'Financial reporting, document processing and analysis.',
-    challenges: ['Month-end close takes days of manual matching.', 'Invoices and receipts are keyed in by hand.'],
-    applications: ['Financial reports drafted from your books', 'Document processing for invoices and receipts', 'Analysis of cash, margin and spend'],
-    improvements: ['A faster month-end close', 'Fewer keying errors'],
-    help: 'We automate the flow of documents into your accounting system and build the reports your board reads.',
-    diagram: { input: ['Invoices and receipts', 'ui:receipt', 'PDF and email'], core: ['Document reading', 'ui:scan-text'], lanes: [['Entries posted', 'ui:check-check', 'In your books'], ['Exceptions flagged', 'ui:flag', 'For a person'], ['Monthly report', 'ui:file-chart-column', 'For the board']] },
-  },
-  {
-    id: 'support', name: 'Customer support', line: 'AI assistants and automated customer enquiries.',
-    challenges: ['The same questions fill the inbox every day.', 'Customers wait for answers outside office hours.'],
-    applications: ['An assistant that answers from your help content', 'Routing and replies for common enquiries', 'Summaries that hand complex cases to your team'],
-    improvements: ['Shorter waits for customers', 'Agents focused on complex cases'],
-    help: 'We build the assistant on your own help content and set the rules for when a person takes over.',
-    diagram: { input: ['Customer enquiries', 'ui:message-circle', 'Chat and email'], core: ['Assistant', 'ui:headset'], lanes: [['Answer sent', 'ui:send', 'From your help pages'], ['Case routed', 'ui:git-fork', 'To the right team'], ['Summary written', 'ui:clipboard-list', 'For the agent']] },
-  },
-  {
-    id: 'operations', name: 'Operations', line: 'Workflow automation and operational reporting.',
-    challenges: ['Work moves between tools by copy and paste.', 'Status reports take hours to put together.'],
-    applications: ['Workflow automation between your systems', 'Operational reports that update themselves', 'Alerts when work stalls'],
-    improvements: ['Fewer handoffs and errors', 'A current view of operations'],
+    id: 'operations', name: 'Operations', line: 'Workflow automation, inventory insights and process monitoring.',
+    challenges: ['Work moves between tools by copy and paste.', 'Stock and process problems surface late.'],
+    applications: ['Workflow automation between your systems', 'Inventory insights across locations', 'Process monitoring with alerts when work stalls'],
+    improvements: ['Fewer handoffs and errors', 'A current view of stock and work'],
     help: 'We map each process from end to end, then automate the steps that repeat.',
-    diagram: { input: ['Orders and requests', 'ui:package', 'Every channel'], core: ['Workflow', 'ui:workflow'], lanes: [['Systems updated', 'ui:refresh-cw', 'No re-typing'], ['Status report', 'ui:chart-line', 'Always current'], ['Stall alert', 'ui:bell', 'To the owner']] },
+    diagram: { input: ['Orders and requests', 'ui:package', 'Every channel'], core: ['Workflow', 'ui:workflow'], lanes: [['Systems updated', 'ui:refresh-cw', 'No re-typing'], ['Stock view', 'ui:chart-column', 'By location'], ['Stall alert', 'ui:bell', 'To the owner']] },
   },
   {
-    id: 'management', name: 'Management', line: 'Executive dashboards and decision intelligence.',
+    id: 'support', name: 'Customer support', line: 'Knowledge assistants, enquiry routing and service insights.',
+    challenges: ['The same questions fill the inbox every day.', 'Nobody can see which problems keep coming back.'],
+    applications: ['A knowledge assistant for your help content', 'Enquiry routing to the right person', 'Service insights from past conversations'],
+    improvements: ['Quicker answers for customers', 'Recurring problems seen and fixed'],
+    help: 'We build the assistant on your own help content and set the rules for when a person takes over.',
+    diagram: { input: ['Customer enquiries', 'ui:message-circle', 'Chat and email'], core: ['Assistant', 'ui:headset'], lanes: [['Answer suggested', 'ui:send', 'From your help pages'], ['Case routed', 'ui:git-fork', 'To the right team'], ['Themes reported', 'ui:messages-square', 'From past cases']] },
+  },
+  {
+    id: 'hr', name: 'HR', line: 'Policy assistance and administrative workflows with appropriate access controls.',
+    challenges: ['The same policy questions, answered again and again.', 'Joining and leave requests are tracked in inboxes.'],
+    applications: ['A policy assistant that answers from your handbook', 'Administrative workflows for joining and leave', 'Access controls that limit who sees what'],
+    improvements: ['Less time spent on routine requests', 'Personal records seen only by the right people'],
+    help: 'We design each workflow with your HR team, agree who may see what, and keep decisions with a person.',
+    diagram: { input: ['Staff questions', 'ui:file-user', 'And requests'], core: ['HR assistant', 'ui:list-checks'], lanes: [['Policy answered', 'ui:book-open', 'From the handbook'], ['Request routed', 'ui:git-fork', 'To the owner'], ['Access checked', 'ui:user-check', 'By role']] },
+  },
+  {
+    id: 'management', name: 'Management', line: 'Executive dashboards, decision support and performance visibility.',
     challenges: ['Numbers from each team arrive in different formats.', 'Decisions wait for the next report.'],
-    applications: ['Executive dashboards across departments', 'Forecasts and scenarios for decisions', 'Briefings summarised from team reports'],
+    applications: ['Executive dashboards across departments', 'Decision support with forecasts and scenarios', 'Performance visibility against agreed measures'],
     improvements: ['One view of the business', 'Decisions made on current numbers'],
     help: 'We agree the measures that matter with you, connect the data and build the dashboard together.',
     diagram: { input: ['Team data', 'ui:database', 'Sales, finance, ops'], core: ['Executive view', 'ui:layout-dashboard'], lanes: [['Dashboard', 'ui:chart-pie', 'One page'], ['Forecast', 'ui:trending-up', 'Next quarter'], ['Briefing', 'ui:file-text', 'Before the meeting']] },
@@ -219,8 +219,8 @@ export const departments = [
 
 export type Department = (typeof departments)[number];
 
-/** The still `lanes` diagram spec for one department (diagrams.md: kind other holds it still, no ground). */
-export function diagramSpec(d: Department) {
+/** The still `lanes` diagram spec for one department or solution (diagrams.md: kind other holds it still, no ground). */
+export function diagramSpec(d: Pick<Department, 'diagram'>) {
   const [il, ii, is] = d.diagram.input;
   const [cl, ci] = d.diagram.core;
   return {
@@ -233,6 +233,27 @@ export function diagramSpec(d: Department) {
     lanes: d.diagram.lanes.map(([label, icon, sub]) => ({ label, icon, sub, done: true })),
   };
 }
+
+/* ---------- Solutions ---------- */
+
+// "Demo" only once a visitor can open one.
+export const solutions: { name: string; line: string; status: 'In development' | 'Demo'; diagram: Department['diagram'] }[] = [
+  {
+    name: 'Retail customer retention', status: 'In development',
+    line: 'Shopify integration, purchase-based refill reminders and consent-aware WhatsApp workflows.',
+    diagram: { input: ['Shopify orders', 'ui:package', 'Purchase history'], core: ['Refill timing', 'ui:refresh-cw'], lanes: [['Reminder due', 'ui:bell', 'By customer'], ['WhatsApp message', 'ui:message-circle', 'Only with consent'], ['Opt-out kept', 'ui:check-check', 'No more messages']] },
+  },
+  {
+    name: 'Executive financial intelligence', status: 'In development',
+    line: 'Revenue, costs, profitability and outstanding payments.',
+    diagram: { input: ['Accounting data', 'ui:receipt', 'Your books'], core: ['Executive view', 'ui:layout-dashboard'], lanes: [['Revenue and costs', 'ui:chart-column', 'By month'], ['Profitability', 'ui:trending-up', 'By line'], ['Outstanding payments', 'ui:flag', 'To follow up']] },
+  },
+  {
+    name: 'Workflow automation', status: 'In development',
+    line: 'Connect systems and reduce repetitive tasks.',
+    diagram: { input: ['Business systems', 'ui:database', 'Orders, CRM, books'], core: ['Workflow', 'ui:workflow'], lanes: [['Records updated', 'ui:refresh-cw', 'No re-typing'], ['Task assigned', 'ui:user-check', 'To a person'], ['Exception flagged', 'ui:flag', 'For review']] },
+  },
+];
 
 /* ---------- Insights ---------- */
 

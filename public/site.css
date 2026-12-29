@@ -101,21 +101,14 @@
 @media (max-width: 1023px) { .why__list > li { grid-column: span 6; } }
 @media (max-width: 639px) { .why__list { margin-top: var(--s-7); } .why__list > li { grid-column: 1 / -1; } }
 
-/* section heights where stacking or narrower columns make the content taller than its screens */
-@media (max-width: 1279px) { #capabilities .grid.fill { flex: 1 0 auto; } }
-@media (min-width: 640px) and (max-width: 1279px) { #capabilities, #insights { --h: 2; } }
-@media (max-width: 639px) {
-  #capabilities, #departments, #insights, #book { --hm: 2; }
-}
-
 /* the enquiry: one photograph under the heading, level with the form */
 .book__photo { height: 320px; margin-top: var(--s-7); }
 @media (max-width: 639px) { .book__photo { height: 460px; margin-top: var(--s-6); } }
 
 /* the client's logo: their navy and blue on light grounds, reversed on the dark ones */
-.logo { display: block; width: auto; height: 48px; color: #10243c; --logo-i: #41678c; }
+.logo { display: block; width: auto; height: 48px; color: #10243b; --logo-i: #42678c; }
 .nav__logo .logo { height: 48px; }
-.v2-loader .logo { color: #fff; --logo-i: #8fb3d6; }
+.ground-inverse .logo { color: #fff; --logo-i: #8fb3d9; }
 .footer .nav__logo .logo { height: 80px; }
 @media (max-width: 767px) { .nav .nav__logo .logo { height: 40px; } }
 
@@ -126,3 +119,67 @@
 .prose ul { padding-left: 1.2em; list-style: disc; }
 .prose li + li { margin-top: var(--s-2); }
 .prose p a:not(.link) { text-decoration: underline; }
+
+/* ---- the homepage of December 2026 ---- */
+
+/* sections grow with what they hold; only the hero fills the first screen */
+#top > section:not(.hero) { height: auto; min-height: 0; padding-block: clamp(72px, 8vw, 112px); }
+footer.closing.site-footer { height: auto; min-height: 0; padding-block: var(--s-9) var(--s-7); border-top: 1px solid var(--line); }
+footer.closing.site-footer > .wrap { height: auto; }
+.site-footer .footer__col h2 { font: 600 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; margin-bottom: var(--s-3); }
+.site-footer .footer__col a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer .footer__legal { margin-top: var(--s-7); }
+@media (max-width: 1023px) { .site-footer .grid > .footer__col { grid-column: span 6; } }
+
+.hero__motto { font-size: var(--t-small); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-top: var(--s-2); }
+.hero__media--wave { background: transparent; }
+.wave { width: 100%; height: 100%; }
+.wave path { fill: none; stroke: #8fb3d9; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 9; }
+
+#top > section .challenge__list { margin: 0; row-gap: var(--s-6); }
+.challenge__list > li { border-top: 2px solid var(--ink); padding-top: var(--s-4); }
+.challenge__list p, .cards p, .steps p, .sols p { color: var(--muted); }
+
+.firm { align-items: center; row-gap: var(--s-7); }
+.firm h2 + p { margin-top: var(--s-6); font-size: var(--t-lead); }
+.firm p + p { margin-top: var(--s-4); color: var(--muted); }
+.firm__photo { height: 460px; }
+@media (max-width: 1023px) { .firm > * { grid-column: 1 / -1; } .firm__photo { height: 260px; } }
+.leaders { margin-top: var(--s-8); row-gap: var(--s-7); list-style: none; padding: 0; }
+.leaders img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-lg); margin-bottom: var(--s-4); }
+.leaders__tags { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-3); list-style: none; padding: 0; }
+.leaders__tags li { padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: var(--t-label); }
+
+.cards, .sols, .steps { list-style: none; padding: 0; margin: 0; row-gap: var(--gutter); }
+.cards > li { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+.cards__n, .steps__n { font: 600 var(--t-label)/1 var(--font-text); letter-spacing: .08em; color: var(--accent); }
+.cards h3, .sols h3 { font-size: var(--t-card); }
+.steps > li { display: grid; gap: var(--s-3); align-content: start; border-top: 1px solid var(--line-strong); padding-top: var(--s-5); }
+.steps h3 { font-size: var(--t-h3); }
+.engage { margin-top: var(--s-8); font-size: var(--t-lead); }
+.engage .link { background-image: none; text-decoration: underline; text-underline-offset: .2em; }
+.sols > li { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-6); border-radius: var(--r-lg); background: var(--p-bg); }
+.sols__status { width: fit-content; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: var(--t-label); font-weight: 600; color: var(--ink) !important; }
+.sols__dg { height: 260px; margin-top: var(--s-3); }
+.sols__dg .dg { width: 100%; height: 100%; }
+@media (min-width: 640px) and (max-width: 1023px) { .cards > li, .sols > li { grid-column: span 6; } .steps > li { grid-column: span 6; } }
+@media (max-width: 639px) { .cards > li, .sols > li, .steps > li { grid-column: 1 / -1; } }
+
+.book__photo { margin-top: var(--s-6); }
+.book__form { background: var(--p-bg); }
+
+/* calm motion: a smooth jump to a section, and a small rise as a block arrives. Without support, or with
+   reduced motion, everything is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) {
+    .rise { animation: eic-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+  }
+}
+@keyframes eic-rise { from { opacity: 0; transform: translateY(20px); } }
+
+/* a small laptop: the headline and both buttons stay on the first screen */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero--split h1 { font-size: 52px; }
+  .hero--split .hero__lead { font-size: var(--t-body); }
+}
