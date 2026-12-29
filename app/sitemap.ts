@@ -1,9 +1,11 @@
 import type { MetadataRoute } from 'next';
+import { live } from '@/content/insights';
 import { siteUrl } from '@/content/seo';
 
 export const dynamic = 'force-static';
 
 // Canonical, indexable pages only: /credits is noindex.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${siteUrl}/` }, { url: `${siteUrl}/privacy` }];
+  const paths = ['/', '/privacy', ...live().map((a) => `/insights/${a.slug}`)];
+  return paths.map((path) => ({ url: `${siteUrl}${path}` }));
 }

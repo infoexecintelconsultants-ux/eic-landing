@@ -4,8 +4,8 @@ import EnquiryForm from '@/components/EnquiryForm';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
 import DepartmentsV2 from '@/components/v2/DepartmentsV2';
-import InsightsV2 from '@/components/v2/InsightsV2';
 import { capabilities, challenges, diagramSpec, leaders, site, solutions, stages } from '@/content/home';
+import { live } from '@/content/insights';
 import { jsonLd } from '@/content/seo';
 import '@/app/v2.css';
 
@@ -38,6 +38,7 @@ const Wave = () => (
 );
 
 export default function HomePage({ navy = false }: { navy?: boolean }) {
+  const articles = live();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
@@ -196,14 +197,27 @@ export default function HomePage({ navy = false }: { navy?: boolean }) {
           </div>
         </section>
 
-        <section className="section" id="insights" aria-labelledby="insights-h">
-          <div className="wrap">
-            <Head id="insights-h" title="Executive Insights">
-              Short, practical reading for owners and leadership teams on where AI fits in a business.
-            </Head>
-            <InsightsV2 />
-          </div>
-        </section>
+        {articles.length > 0 && (
+          <section className="section" id="insights" aria-labelledby="insights-h">
+            <div className="wrap">
+              <Head id="insights-h" title="Executive Insights">
+                Short, practical reading for owners and leadership teams on where AI fits in a business.
+              </Head>
+              <div className="grid insights">
+                {articles.map((i) => (
+                  <article key={i.slug} className="card card--open span-4 m-nolift insight">
+                    <div className="panel panel--top insight__pic">
+                      <img className="frame__img" src={src(i.img)} srcSet={srcset(i.img)} sizes="(max-width: 1023px) 100vw, 33vw" width={i.w} height={i.h} alt={i.alt} loading="lazy" data-source="stand-in" data-subject="architecture" />
+                    </div>
+                    <p className="t-label muted">{i.cat}</p>
+                    <h3><a href={`/insights/${i.slug}`}>{i.title}</a></h3>
+                    <p>{i.line}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className="section ground-surface" id="book" aria-labelledby="book-h">
           <div className="wrap">

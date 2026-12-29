@@ -254,11 +254,3 @@ export const solutions: { name: string; line: string; status: 'In development' |
     diagram: { input: ['Business systems', 'ui:database', 'Orders, CRM, books'], core: ['Workflow', 'ui:workflow'], lanes: [['Records updated', 'ui:refresh-cw', 'No re-typing'], ['Task assigned', 'ui:user-check', 'To a person'], ['Exception flagged', 'ui:flag', 'For review']] },
   },
 ];
-
-/* ---------- Insights ---------- */
-
-export const insights = [
-  { cat: 'AI and business', title: 'Where AI pays off first in a growing business', line: 'Why the first project should be a task your team repeats every day.', img: 'photo-f58801936', alt: 'A grey glass tower seen from below against a pale sky', w: 1280, h: 719 },
-  { cat: 'Automation', title: 'Map the process before you choose the tool', line: 'The order that keeps an automation project small and useful.', img: 'photo-f61739903', alt: 'An open notebook, a pencil, reading glasses and a phone on a white desk beside a laptop', w: 1280, h: 853 },
-  { cat: 'Executive perspectives', title: 'Five questions to ask before buying an AI tool', line: 'A short checklist for owners and boards.', img: 'photo-f61849425', alt: 'A smooth white wall with a long rounded opening in soft light', w: 1280, h: 853 },
-];

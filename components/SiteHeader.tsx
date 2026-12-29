@@ -1,11 +1,11 @@
 import Logo from '@/components/Logo';
 import { site } from '@/content/home';
-import { published } from '@/content/links';
+import { live } from '@/content/insights';
 
 /** `base` is empty on the homepage (and /navy), so its links stay on the page; other pages go to "/#section". */
 export default function SiteHeader({ base = '/' }: { base?: string }) {
   const links = [['top', 'Home'], ['firm', 'Our Firm'], ['capabilities', 'Capabilities'], ['approach', 'Our Approach']];
-  if (published) links.push(['insights', 'Insights']);
+  if (live().length) links.push(['insights', 'Insights']);
   return (
     <header className="nav nav--centre">
       <div className="wrap nav__bar">

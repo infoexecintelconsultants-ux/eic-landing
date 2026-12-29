@@ -1,4 +1,4 @@
-/* The department explorer (components/v2/DepartmentsV2.tsx) and the insights grid. */
+/* The department explorer (components/v2/DepartmentsV2.tsx). */
 
 /* ---------- 8. departments: large tabs beside one card ---------- */
 .dx { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-content: start; flex: 1 1 auto; min-height: 0; }
@@ -46,43 +46,3 @@
   .dx__help { flex-direction: column; align-items: stretch; }
   .dx__help .btn { width: 100%; }
 }
-
-/* ---------- 9. insights: a bento; a small tile becomes the featured one when chosen ---------- */
-.bx {
-  flex: 1 1 0; min-height: 360px; display: grid; gap: var(--gutter);
-  grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
-  grid-template-areas: "big big big big big big a a a b b b" "big big big big big big c c c c c c";
-}
-.bx__tile { position: relative; isolation: isolate; overflow: hidden; min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--s-5); border-radius: var(--r-lg); color: #fff; }
-.bx__tile--photo .bx__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: scale .7s var(--ease); }
-.bx__tile--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(to top, rgb(16 36 59 / .9) 0%, rgb(16 36 59 / .6) 38%, rgb(16 36 59 / .04) 78%); }
-.bx__tile--photo:hover .bx__img { scale: 1.03; }
-.bx__cat { width: fit-content; margin-bottom: var(--s-3); padding: 4px 10px; border-radius: 999px; font-size: var(--t-label); font-weight: 500; background: rgb(255 255 255 / .16); backdrop-filter: blur(6px); }
-.bx__title { font-size: var(--t-card); line-height: 1.25; color: inherit; max-width: 28ch; outline: none; }
-.is-big .bx__title { font-size: clamp(24px, 2.2vw, 36px); line-height: 1.1; letter-spacing: var(--display-tracking); max-width: 20ch; }
-.bx__line { display: none; margin-top: var(--s-3); color: rgb(255 255 255 / .85); max-width: 44ch; }
-.is-big .bx__line { display: block; }
-.bx__hit { position: absolute; inset: 0; z-index: 1; padding: 0; background: none; border: 0; border-radius: inherit; cursor: pointer; }
-.bx__hit:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
-.bx__go { position: absolute; top: var(--s-4); right: var(--s-4); width: 44px; height: 44px; padding: 12px; border-radius: 50%; background: #fff;
-  fill: none; stroke: var(--p-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .4s var(--ease), scale .4s var(--ease); }
-.bx__hit:is(:hover, :focus-visible) .bx__go { rotate: 45deg; scale: 1.08; }
-.bx__tile--cta { justify-content: space-between; gap: var(--s-4); background: var(--bg); color: var(--ink); text-decoration: none; }
-.bx__tile--cta .bx__cat { margin: 0; background: rgb(255 255 255 / .1); }
-.bx__cta-title { font: var(--display-weight) clamp(22px, 2vw, 32px)/1.15 var(--font-display); letter-spacing: var(--display-tracking); max-width: 26ch; }
-.bx__cta-go { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 500; }
-.bx__cta-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: translate .35s var(--ease); }
-.bx__tile--cta:is(:hover, :focus-visible) .bx__cta-go svg { translate: 5px 0; }
-@media (max-width: 767px) {
-  /* still a bento on a phone: the featured reading across, the two others side by side, the assessment across */
-  .bx { flex: none; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; grid-template-areas: "big big" "a b" "c c"; gap: 12px; }
-  .bx__tile { padding: var(--s-4); }
-  .bx__tile--photo { min-height: 236px; }
-  .bx__tile--photo.is-big { min-height: 340px; }
-  .bx__tile--photo:not(.is-big) .bx__title { font-size: 15px; line-height: 1.3; }
-  .bx__tile--photo:not(.is-big) .bx__cat { font-size: 11px; padding: 3px 8px; margin-bottom: var(--s-2); }
-  .bx__go { top: var(--s-3); right: var(--s-3); }
-  .bx__cta-title { font-size: 22px; }
-}
-
