@@ -1,12 +1,12 @@
 /* EIC page CSS: only what sits inside a visual or an interactive block, on the system's tokens. */
 
 /* hero float card: the four stages as one rising line, drawn once on load */
-.hero__chart { width: 300px; display: grid; gap: var(--s-2); }
+.hero__chart { gap: var(--s-2); }
 .hero__line { display: block; width: 100%; height: auto; overflow: visible; }
 .hero__line-base { stroke: var(--line); stroke-width: 1; fill: none; }
 .hero__line-path { stroke: var(--accent); stroke-width: 2; fill: none; stroke-linecap: round; stroke-dasharray: 300; stroke-dashoffset: 0; }
 .hero__line circle { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
-.hero__stages { display: flex; justify-content: space-between; font-size: var(--t-label); font-weight: 500; }
+.hero__stages { display: flex; flex-wrap: wrap; column-gap: var(--s-3); justify-content: space-between; font-size: var(--t-label); font-weight: 500; }
 @media (prefers-reduced-motion: no-preference) {
   .hero__line-path { animation: eic-draw 1.4s cubic-bezier(.22, 1, .36, 1) .5s both; }
   .hero__line circle { animation: eic-dot .5s cubic-bezier(.22, 1, .36, 1) both; }
