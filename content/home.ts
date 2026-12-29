@@ -230,7 +230,8 @@ export function diagramSpec(d: Pick<Department, 'diagram'>) {
     alt: `${il} go to ${cl.toLowerCase()}, which leads to ${d.diagram.lanes.map((l) => l[0].toLowerCase()).join(', ')}.`,
     input: { label: il, icon: ii, sub: is },
     core: { label: cl, icon: ci },
-    lanes: d.diagram.lanes.map(([label, icon, sub]) => ({ label, icon, sub, done: true })),
+    // a non-breaking hyphen, so a narrow drawing never splits "Opt-out" or "Follow-up"
+    lanes: d.diagram.lanes.map(([label, icon, sub]) => ({ label: label.replace('-', '\u2011'), icon, sub, done: true })),
   };
 }
 

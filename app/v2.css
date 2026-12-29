@@ -2,7 +2,7 @@
 
 /* ---------- 8. departments: large tabs beside one card ---------- */
 .dx { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-content: start; flex: 1 1 auto; min-height: 0; }
-.dx__tabs { grid-column: 1 / span 4; position: relative; display: flex; flex-direction: column; align-self: start; padding-left: var(--s-6); border-left: 1px solid var(--line); }
+.dx__tabs { grid-column: 1 / span 3; position: relative; display: flex; flex-direction: column; align-self: start; padding-left: var(--s-6); border-left: 1px solid var(--line); }
 .dx__bar { position: absolute; left: -1px; top: 0; width: 2px; height: 0; background: var(--accent); transition: transform .45s var(--ease), height .45s var(--ease); }
 .dx__tab {
   appearance: none; background: none; border: 0; padding: 7px 0; min-height: 44px; text-align: left; cursor: pointer;
@@ -11,25 +11,22 @@
 }
 .dx__tab:hover { color: var(--ink); }
 .dx__tab.is-on { color: var(--ink); translate: 6px 0; }
+@media (min-width: 1024px) { .dx__tab { white-space: nowrap; } }
 .dx__tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-.dx__panels { grid-column: 6 / -1; min-height: 0; }
-.dx__card { display: grid; gap: var(--s-4); padding: var(--s-5) var(--s-6); border-radius: var(--r-lg); background: var(--p-surface); }
+.dx__panels { grid-column: 5 / -1; min-height: 0; }
+.dx__card { display: grid; gap: var(--s-6); }
 .dx__card[hidden] { display: none; }
-.dx__line { font-size: var(--t-lead); font-weight: 500; }
+.dx__line { font: var(--display-weight) var(--t-h3)/1.25 var(--font-display); letter-spacing: var(--display-tracking); text-wrap: balance; }
 @media (prefers-reduced-motion: no-preference) { .dx__card { animation: dx-in .35s var(--ease); } }
 @keyframes dx-in { from { opacity: 0; transform: translateY(8px); } }
-.dx__shift { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--s-5); align-items: start; }
-.dx__shift .t-label { color: var(--muted); margin-bottom: var(--s-2); }
-.dx__shift ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-2); }
-.dx__shift li { line-height: 1.45; }
-.dx__wins li { font-size: var(--t-lead); font-weight: 500; color: var(--ink); }
-.dx__arrow { width: 24px; height: 24px; margin-top: 28px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.dx__dg { height: 188px; border-radius: var(--r-md); background: var(--p-bg); overflow: hidden; }
+.dx__dg { height: 260px; border-radius: var(--r-lg); background: var(--p-surface); overflow: hidden; }
 .dx__dg .dg { width: 100%; height: 100%; }
-.dx__chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
-.dx__chips li { padding: 5px 11px; border-radius: 999px; background: var(--p-bg); border: 1px solid var(--line); font-size: var(--t-label); }
-.dx__help { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
-.dx__help p { color: var(--muted); max-width: 48ch; }
+.dx__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--s-6); }
+.dx__facts h3 { font: 600 var(--t-body)/1.4 var(--font-text); letter-spacing: 0; padding-bottom: var(--s-3); border-bottom: 1px solid var(--line-strong); }
+.dx__facts ul { list-style: none; padding: 0; margin: var(--s-3) 0 0; display: grid; gap: var(--s-3); }
+.dx__facts li { color: var(--muted); line-height: 1.45; }
+.dx__help { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--line-strong); }
+.dx__help p { max-width: 56ch; }
 .dx__help .btn { flex: none; }
 @media (max-width: 1023px) {
   .dx__tabs { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: var(--s-2); padding: 0; border: 0; margin-bottom: var(--s-6); }
@@ -39,9 +36,7 @@
   .dx__panels { grid-column: 1 / -1; }
 }
 @media (max-width: 639px) {
-  .dx__card { padding: var(--s-5); }
-  .dx__shift { grid-template-columns: minmax(0, 1fr); }
-  .dx__arrow { margin: 0; rotate: 90deg; }
+  .dx__facts { grid-template-columns: minmax(0, 1fr); }
   .dx__dg { height: 300px; }
   .dx__help { flex-direction: column; align-items: stretch; }
   .dx__help .btn { width: 100%; }

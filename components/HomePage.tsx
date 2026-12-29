@@ -13,8 +13,9 @@ import '@/app/v2.css';
 const src = (id: string) => `/assets/img/${id}.webp`;
 const srcset = (id: string, big = 1280) =>
   `/assets/img/${id}-500.webp 500w, /assets/img/${id}-960.webp 960w, /assets/img/${id}.webp ${big}w`;
-const nn = (i: number) => String(i + 1).padStart(2, '0');
+const icon = (name: string) => ({ '--icon': `url(/assets/icons/${name}.svg)` }) as CSSProperties;
 const stageIcons = ['ui-target', 'ui-pen-line', 'ui-workflow', 'ui-chart-column'];
+const capabilityIcons = ['ui-target', 'ui-chart-pie', 'ui-workflow', 'ui-message-circle', 'ui-list-checks', 'ui-users'];
 
 const Arrow = () => (
   <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
@@ -24,7 +25,7 @@ const Arrow = () => (
 );
 
 const Head = ({ id, title, children }: { id: string; title: string; children?: ReactNode }) => (
-  <div className="section-head rise">
+  <div className="section-head">
     <h2 id={id}>{title}</h2>
     {children && <p>{children}</p>}
   </div>
@@ -83,7 +84,7 @@ export default function HomePage({ navy = false }: { navy?: boolean }) {
               <ul className="hero__stagebar">
                 {stages.map((s, i) => (
                   <li key={s.name}>
-                    <span className="hero__icon" style={{ '--icon': `url(/assets/icons/${stageIcons[i]}.svg)` } as CSSProperties} aria-hidden="true" />
+                    <span className="hero__icon" style={icon(stageIcons[i])} aria-hidden="true" />
                     <span><b>{s.name}</b> {s.line}</span>
                   </li>
                 ))}
@@ -94,25 +95,27 @@ export default function HomePage({ navy = false }: { navy?: boolean }) {
 
         <section className="section" id="challenge" aria-labelledby="challenge-h">
           <div className="wrap">
-            <Head id="challenge-h" title="Is your business ready for what comes next?">
-              We help you identify where intelligent technology can make a meaningful difference — and where it cannot.
-            </Head>
-            <ul className="grid challenge__list rise">
-              {challenges.map((c) => <li key={c.name} className="span-3"><h3>{c.name}</h3><p>{c.line}</p></li>)}
-            </ul>
+            <div className="grid challenge">
+              <Head id="challenge-h" title="Is your business ready for what comes next?">
+                We help you identify where intelligent technology can make a meaningful difference — and where it cannot.
+              </Head>
+              <ul className="challenge__list span-6 start-7">
+                {challenges.map((c) => <li key={c.name}><h3>{c.name}</h3><p>{c.line}</p></li>)}
+              </ul>
+            </div>
           </div>
         </section>
 
-        <section className="section ground-surface" id="firm" aria-labelledby="firm-h">
+        <section className="section" id="firm" aria-labelledby="firm-h">
           <div className="wrap">
             <div className="grid firm">
-              <div className="span-6 rise">
+              <div className="firm__text span-6 start-7">
                 <h2 id="firm-h">Strategic thinking. Practical execution.</h2>
                 <p>EIC is a Business Intelligence &amp; AI Consulting Firm that helps organizations transform data into actionable insights, streamline operations through intelligent automation and unlock business value through AI. We bring together business understanding, enterprise technology experience and engineering capabilities.</p>
                 <p>Our approach is collaborative, outcome-focused and grounded in your business context. We start with the problem, not the technology.</p>
               </div>
-              <div className="frame frame--photo firm__photo span-5 start-8">
-                <img className="frame__img" src={src('photo-f62127338')} srcSet={srcset('photo-f62127338')} sizes="(max-width: 1023px) 100vw, 40vw" width={1280} height={1910} alt="White angular walls and dark beams meeting under a skylight" loading="lazy" data-source="stand-in" data-subject="architecture" />
+              <div className="frame frame--photo firm__photo span-5">
+                <img className="frame__img" src={src('photo-f61875244')} srcSet={srcset('photo-f61875244')} sizes="(max-width: 1023px) 100vw, 40vw" width={1280} height={1561} alt="A person in a dark suit walking down a concrete staircase set into a pale stone wall" loading="lazy" data-source="stand-in" data-subject="business and architecture" />
               </div>
             </div>
             {leaders.length > 0 && (
@@ -132,13 +135,13 @@ export default function HomePage({ navy = false }: { navy?: boolean }) {
           </div>
         </section>
 
-        <section className="section" id="capabilities" aria-labelledby="capabilities-h">
+        <section className="section ground-surface" id="capabilities" aria-labelledby="capabilities-h">
           <div className="wrap">
             <Head id="capabilities-h" title="From business strategy to intelligent execution." />
-            <ul className="grid cards rise">
+            <ul className="caps">
               {capabilities.map((c, i) => (
-                <li key={c.name} className="span-4">
-                  <span className="cards__n" aria-hidden="true">{nn(i)}</span>
+                <li key={c.name}>
+                  <span className="caps__icon" style={icon(capabilityIcons[i])} aria-hidden="true" />
                   <h3>{c.name}</h3>
                   <p>{c.line}</p>
                 </li>
@@ -150,15 +153,16 @@ export default function HomePage({ navy = false }: { navy?: boolean }) {
         <section className="section ground-inverse" id="approach" aria-labelledby="approach-h">
           <div className="wrap">
             <Head id="approach-h" title="A clear path from opportunity to impact" />
-            <ol className="grid steps rise">
-              {stages.map((s, i) => (
-                <li key={s.name} className="span-3">
-                  <span className="steps__n" aria-hidden="true">{nn(i)}</span>
-                  <h3>{s.name}</h3>
-                  <p>{s.line}</p>
-                </li>
-              ))}
-            </ol>
+            <div className="path">
+              {/* the stages stand on one rising line; .path li sets each point's height to match it */}
+              <svg className="path__line" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+                <path className="path__area" d="M0 190C90 180 170 157 256 140S425 104 511 85S680 50 766 35S920 13 1000 8V200H0Z" />
+                <path className="path__stroke" d="M0 190C90 180 170 157 256 140S425 104 511 85S680 50 766 35S920 13 1000 8" />
+              </svg>
+              <ol className="path__stages">
+                {stages.map((s) => <li key={s.name}><h3>{s.name}</h3><p>{s.line}</p></li>)}
+              </ol>
+            </div>
             <p className="engage">
               Not sure where to begin? Start with a <a className="link" href="#assessment">business assessment</a> or <a className="link" href="#book">speak with our consulting team</a>.
             </p>
@@ -206,14 +210,16 @@ export default function HomePage({ navy = false }: { navy?: boolean }) {
                 Short, practical reading for owners and leadership teams on where AI fits in a business.
               </Head>
               <div className="grid insights">
-                {articles.map((i) => (
-                  <article key={i.slug} className="card card--open span-4 m-nolift insight">
-                    <div className="panel panel--top insight__pic">
-                      <img className="frame__img" src={src(i.img)} srcSet={srcset(i.img)} sizes="(max-width: 1023px) 100vw, 33vw" width={i.w} height={i.h} alt={i.alt} loading="lazy" data-source="stand-in" data-subject="architecture" />
+                {articles.map((i, n) => (
+                  <article key={i.slug} className={`insight m-nolift${n === 0 ? ' insight--lead' : ''}`}>
+                    <div className="frame frame--photo insight__pic">
+                      <img className="frame__img" src={src(i.img)} srcSet={srcset(i.img)} sizes={n === 0 ? '(max-width: 1023px) 100vw, 55vw' : '(max-width: 639px) 100vw, 20vw'} width={i.w} height={i.h} alt={i.alt} loading="lazy" data-source="stand-in" data-subject="architecture" />
                     </div>
-                    <p className="t-label muted">{i.cat}</p>
-                    <h3><a href={`/insights/${i.slug}`}>{i.title}</a></h3>
-                    <p>{i.line}</p>
+                    <div className="insight__text">
+                      <p className="t-label muted">{i.cat}</p>
+                      <h3><a href={`/insights/${i.slug}`}>{i.title}</a></h3>
+                      <p>{i.line}</p>
+                    </div>
                   </article>
                 ))}
               </div>
@@ -221,7 +227,7 @@ export default function HomePage({ navy = false }: { navy?: boolean }) {
           </section>
         )}
 
-        <section className="section ground-surface" id="book" aria-labelledby="book-h">
+        <section className="section ground-inverse" id="book" aria-labelledby="book-h">
           <div className="wrap">
             <div className="grid grid--top">
               <div className="span-5">
@@ -229,10 +235,10 @@ export default function HomePage({ navy = false }: { navy?: boolean }) {
                   Whether you are starting your AI journey or looking to improve existing systems, we can help you identify the next practical step. Book an introductory consultation to discuss your priorities.
                 </Head>
                 <div className="frame frame--photo book__photo">
-                  <img className="frame__img" src={src('photo-f61683388')} srcSet={srcset('photo-f61683388')} sizes="(max-width: 1023px) 100vw, 40vw" width={1280} height={859} alt="An open-plan office floor with tall factory windows, one person at a desk among empty chairs" loading="lazy" data-source="stand-in" data-subject="office floor" />
+                  <img className="frame__img" src={src('photo-f61681579')} srcSet={srcset('photo-f61681579')} sizes="(max-width: 1023px) 100vw, 40vw" width={1280} height={853} alt="A long dark meeting table with grey chairs in a bright white room" loading="lazy" data-source="stand-in" data-subject="meeting room" />
                 </div>
               </div>
-              <EnquiryForm className="span-6 start-7" />
+              <EnquiryForm className="span-6 start-7 ground-base" />
             </div>
           </div>
         </section>

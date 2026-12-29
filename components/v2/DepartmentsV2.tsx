@@ -67,23 +67,13 @@ export default function DepartmentsV2() {
             hidden={i !== active}
           >
             <p className="dx__line">{d.line}</p>
-            <div className="dx__shift">
-              <div>
-                <h3 className="t-label">Today</h3>
-                <ul>{d.challenges.map((t) => <li key={t}>{t}</li>)}</ul>
-              </div>
-              <svg className="dx__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
-              <div>
-                <h3 className="t-label">What could improve</h3>
-                <ul className="dx__wins">{d.improvements.map((t) => <li key={t}>{t}</li>)}</ul>
-              </div>
-            </div>
             <div className="dx__dg">
               <div className="dg" data-diagram={JSON.stringify(diagramSpec(d))} />
             </div>
-            <div>
-              <h3 className="sr-only">Where AI applies</h3>
-              <ul className="dx__chips">{d.applications.map((t) => <li key={t}>{t}</li>)}</ul>
+            <div className="dx__facts">
+              <div><h3>Today</h3><ul>{d.challenges.map((t) => <li key={t}>{t}</li>)}</ul></div>
+              <div><h3>Where AI applies</h3><ul>{d.applications.map((t) => <li key={t}>{t}</li>)}</ul></div>
+              <div><h3>What could improve</h3><ul>{d.improvements.map((t) => <li key={t}>{t}</li>)}</ul></div>
             </div>
             <div className="dx__help">
               <p>{d.help}</p>

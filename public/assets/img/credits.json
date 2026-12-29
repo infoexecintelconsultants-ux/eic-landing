@@ -197,6 +197,36 @@
    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "page": "https://commons.wikimedia.org/wiki/File:Desk_Setup_(Unsplash).jpg",
    "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f61875244.webp",
+   "files": [
+    "photo-f61875244-500.webp",
+    "photo-f61875244-960.webp",
+    "photo-f61875244.webp"
+   ],
+   "id": "f61875244",
+   "alt": "Businessman on stairs (Unsplash)",
+   "by": "Joshua Ness theexplorerdad",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Businessman_on_stairs_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f61681579.webp",
+   "files": [
+    "photo-f61681579-500.webp",
+    "photo-f61681579-960.webp",
+    "photo-f61681579.webp"
+   ],
+   "id": "f61681579",
+   "alt": "Conference room table (Unsplash)",
+   "by": "Breather breather",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Conference_room_table_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
   }
  ]
 }

@@ -88,7 +88,7 @@ export const insights: Insight[] = [
     cat: 'Automation',
     title: 'When automation makes business sense',
     line: 'Not every repeated task is worth automating. A few checks help you choose.',
-    img: 'photo-f61739903', alt: 'An open notebook, a pencil, reading glasses and a phone on a white desk beside a laptop', w: 1280, h: 853,
+    img: 'photo-f62127338', alt: 'White angular walls and dark beams meeting under a skylight', w: 1280, h: 1910,
     approved: false,
     sections: [
       { paragraphs: [

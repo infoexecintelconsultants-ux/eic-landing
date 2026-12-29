@@ -81,7 +81,7 @@ export default function Assessment() {
           {/* after the options in the page order (keyboard), shown under the question so it never falls below the screen */}
           <div className="quiz__nav quiz__nav--q span-5">
             {step > 0 && <button type="button" className="link" onClick={() => go(step - 1)}>Previous question</button>}
-            <button type="button" className="btn btn--secondary" disabled={answers[step] === undefined} onClick={() => go(step + 1)}>
+            <button type="button" className="btn btn--primary" disabled={answers[step] === undefined} onClick={() => go(step + 1)}>
               {step === questions.length - 1 ? 'See my snapshot' : 'Next question'}
             </button>
           </div>

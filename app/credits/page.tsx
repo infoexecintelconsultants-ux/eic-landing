@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 const credits: [string, string][] = [
   ['Glass_building_(Unsplash).jpg', 'Verne Ho'],
   ['Angular_modern_architecture_(Unsplash).jpg', 'Mihail Ribkin'],
-  ['Lone_office_worker_(Unsplash).jpg', 'Jadon Barnes'],
+  ['Businessman_on_stairs_(Unsplash).jpg', 'Joshua Ness'],
   ['Gray_skyscraper_facade_(Unsplash).jpg', 'Mike Wilson'],
-  ['White_work_table_with_notes,_smartphone_and_laptop_(Unsplash).jpg', 'JESHOOTS.COM'],
+  ['Conference_room_table_(Unsplash).jpg', 'Breather'],
   ['White_architecture_concept_(Unsplash).jpg', 'Tobias van Schneider'],
 ];
 
