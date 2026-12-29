@@ -3,16 +3,16 @@ import { site } from '@/content/home';
 import { live } from '@/content/insights';
 
 /** `base` is empty on the homepage (and /navy), so its links stay on the page; other pages go to "/#section". */
-export default function SiteHeader({ base = '/' }: { base?: string }) {
+export default function SiteHeader({ base = '/', dark = false }: { base?: string; dark?: boolean }) {
   const links = [['top', 'Home'], ['firm', 'Our Firm'], ['capabilities', 'Capabilities'], ['approach', 'Our Approach']];
   if (live().length) links.push(['insights', 'Insights']);
   return (
-    <header className="nav nav--centre">
+    <header className={`nav nav--centre${dark ? ' nav--dark ground-inverse' : ''}`}>
       <div className="wrap nav__bar">
         <a className="skip-link" href="#top">Skip to content</a>
         <a className="nav__logo" href={`${base}#top`}><Logo /></a>
         <nav className="nav__links" aria-label="Main">
-          {links.map(([id, label]) => <div key={id} className="nav__item"><a className="nav__link" href={`${base}#${id}`}>{label}</a></div>)}
+          {links.map(([id, label]) => <div key={id} className="nav__item"><a className="nav__link" href={`${base}#${id}`} aria-current={dark && id === 'top' ? 'page' : undefined}>{label}</a></div>)}
         </nav>
         <div className="nav__actions">
           <a className="btn btn--primary" href={`${base}#book`}>{site.primary}</a>

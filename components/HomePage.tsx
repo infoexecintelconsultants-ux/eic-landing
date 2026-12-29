@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import Assessment from '@/components/Assessment';
 import EnquiryForm from '@/components/EnquiryForm';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
 import DepartmentsV2 from '@/components/v2/DepartmentsV2';
+import Wave from '@/components/Wave';
 import { capabilities, challenges, diagramSpec, leaders, site, solutions, stages } from '@/content/home';
 import { live } from '@/content/insights';
 import { jsonLd } from '@/content/seo';
@@ -13,6 +14,7 @@ const src = (id: string) => `/assets/img/${id}.webp`;
 const srcset = (id: string, big = 1280) =>
   `/assets/img/${id}-500.webp 500w, /assets/img/${id}-960.webp 960w, /assets/img/${id}.webp ${big}w`;
 const nn = (i: number) => String(i + 1).padStart(2, '0');
+const stageIcons = ['ui-target', 'ui-pen-line', 'ui-workflow', 'ui-chart-column'];
 
 const Arrow = () => (
   <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
@@ -28,28 +30,20 @@ const Head = ({ id, title, children }: { id: string; title: string; children?: R
   </div>
 );
 
-// the navy hero's data picture: dotted lines, still
-const Wave = () => (
-  <svg className="wave" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    {Array.from({ length: 14 }, (_, i) => (
-      <path key={i} opacity={0.25 + i * 0.05} d={`M-20 ${250 + i * 22}C110 ${160 + i * 26} 230 ${420 + i * 8} 370 ${300 + i * 12}S540 ${90 + i * 24} 640 ${130 + i * 20}`} />
-    ))}
-  </svg>
-);
-
 export default function HomePage({ navy = false }: { navy?: boolean }) {
   const articles = live();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <SiteHeader base="" />
+      <SiteHeader base="" dark={navy} />
 
       <main id="top">
-        <section className={`hero hero--split${navy ? ' ground-inverse' : ''}`} data-enter aria-labelledby="hero-h">
+        <section className={`hero hero--split${navy ? ' hero--wave ground-inverse' : ''}`} data-enter aria-labelledby="hero-h">
+          {navy && <Wave />}
           <div className="wrap">
             <div className="hero-text grid hero__grid">
-              <div className="hero__text span-6">
-                <p className="hero__kicker"><span className="dot" aria-hidden="true" />Business Intelligence &amp; AI Consulting Firm</p>
+              <div className={`hero__text ${navy ? 'span-7' : 'span-6'}`}>
+                <p className="hero__kicker">{!navy && <span className="dot" aria-hidden="true" />}Business Intelligence &amp; AI Consulting Firm</p>
                 <p className="hero__motto">Strategy. Intelligence. Transformation.</p>
                 <h1 id="hero-h">Intelligence that transforms business.</h1>
                 <p className="hero__lead">
@@ -60,9 +54,7 @@ export default function HomePage({ navy = false }: { navy?: boolean }) {
                   <a className="btn btn--secondary" href="#capabilities">Explore Our Capabilities</a>
                 </div>
               </div>
-              {navy ? (
-                <div className="hero__media hero__media--wave span-6"><Wave /></div>
-              ) : (
+              {!navy && (
                 <div className="hero__media span-5 start-8">
                   <img
                     src={src('photo-f62142892')}
@@ -87,6 +79,16 @@ export default function HomePage({ navy = false }: { navy?: boolean }) {
                 </div>
               )}
             </div>
+            {navy && (
+              <ul className="hero__stagebar">
+                {stages.map((s, i) => (
+                  <li key={s.name}>
+                    <span className="hero__icon" style={{ '--icon': `url(/assets/icons/${stageIcons[i]}.svg)` } as CSSProperties} aria-hidden="true" />
+                    <span><b>{s.name}</b> {s.line}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </section>
 

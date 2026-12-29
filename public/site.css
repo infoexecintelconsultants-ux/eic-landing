@@ -137,9 +137,31 @@ footer.closing.site-footer > .wrap { height: auto; }
 @media (max-width: 1023px) { .site-footer .grid > .footer__col { grid-column: span 6; } }
 
 .hero__motto { font-size: var(--t-small); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-top: var(--s-2); }
-.hero__media--wave { background: transparent; }
-.wave { width: 100%; height: 100%; }
-.wave path { fill: none; stroke: #8fb3d9; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 9; }
+
+/* the navy hero: a dotted surface behind the words, the four stages along the foot */
+/* deeper than the brand navy, so the dots have something to glow against */
+.nav.nav--dark, .hero.hero--wave { --bg: color-mix(in srgb, var(--p-inv-bg) 62%, #000); --surface: color-mix(in srgb, var(--p-inv-bg) 88%, #000); }
+.nav--dark .nav__actions .btn { background: transparent; color: var(--ink); border: 1px solid color-mix(in oklab, var(--ink) 45%, transparent); }
+.nav--dark .nav__actions .btn:hover { background: var(--surface); }
+main > .hero.hero--wave { height: auto; min-height: 100vh; min-height: 100svh; padding-bottom: var(--bar, 0px); overflow: clip; }
+.hero--wave > .wrap { display: flex; flex-direction: column; height: auto; min-height: calc(100svh - var(--nav) - var(--hgap, 48px) - var(--bar, 0px)); row-gap: var(--s-6); }
+.hero--wave > .wrap > .hero-text { flex: 1 0 auto; height: auto; }
+.hero--wave .hero__text { align-self: center; }
+.hero.hero--wave { --wave-dots: #e3edf6; --wave-teal: #1c445a; --wave-deep: #07182b; background: radial-gradient(60% 90% at 62% 55%, color-mix(in srgb, var(--wave-teal) 34%, transparent), transparent), linear-gradient(to right, #061326, var(--bg)) var(--bg); }
+.hero__wave { position: absolute; z-index: -1; left: 0; top: var(--nav); width: 100%; height: calc(100% - var(--nav)); pointer-events: none; }
+.hero__pause { position: absolute; z-index: 1; top: calc(var(--nav) + var(--s-3)); right: var(--s-4); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--bg); color: var(--muted); cursor: pointer; }
+.hero__pause:hover { color: var(--ink); border-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .hero__pause { display: none; } }
+.hero--wave h1 { max-width: 13em; font-size: clamp(40px, 4.3vw, 68px); }
+.hero--wave .hero__motto { color: var(--accent); }
+.hero--wave .btn-row > .btn--secondary { background: color-mix(in srgb, var(--bg) 82%, transparent); border: 1px solid color-mix(in oklab, var(--ink) 45%, transparent); text-decoration: none; padding-inline: var(--s-5); }
+.hero--wave .btn-row > .btn--secondary:hover { border-color: var(--ink); }
+.hero__stagebar { list-style: none; margin: 0; padding: var(--s-5) 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); border-top: 1px solid var(--line); background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); }
+.hero__stagebar li { display: flex; gap: var(--s-3); align-items: start; font-size: var(--t-small); line-height: 1.45; color: var(--muted); }
+.hero__stagebar b { display: block; font-size: var(--t-body); font-weight: 600; color: var(--ink); }
+.hero__icon { flex: none; width: 24px; height: 24px; background: var(--accent); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+@media (max-width: 1023px) { .hero__stagebar { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero--wave .hero__text { align-self: stretch; } }
+@media (max-width: 639px) { .hero__stagebar { grid-template-columns: minmax(0, 1fr); } .hero--wave > .wrap > .hero-text { padding-bottom: 46vw; } }
 
 #top > section .challenge__list { margin: 0; row-gap: var(--s-6); }
 .challenge__list > li { border-top: 2px solid var(--ink); padding-top: var(--s-4); }
