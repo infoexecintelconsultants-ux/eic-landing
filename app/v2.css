@@ -15,6 +15,9 @@
 .dx__panels { grid-column: 6 / -1; min-height: 0; }
 .dx__card { display: grid; gap: var(--s-4); padding: var(--s-5) var(--s-6); border-radius: var(--r-lg); background: var(--p-surface); }
 .dx__card[hidden] { display: none; }
+.dx__line { font-size: var(--t-lead); font-weight: 500; }
+@media (prefers-reduced-motion: no-preference) { .dx__card { animation: dx-in .35s var(--ease); } }
+@keyframes dx-in { from { opacity: 0; transform: translateY(8px); } }
 .dx__shift { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--s-5); align-items: start; }
 .dx__shift .t-label { color: var(--muted); margin-bottom: var(--s-2); }
 .dx__shift ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-2); }
