@@ -22,8 +22,8 @@ const answers = (s: Snapshot) => questions.map((q, i): [string, string] => [q.q,
 /** To the team: everything the visitor typed. */
 export function alertMessage(ref: number, lead: Lead, snapshot: Snapshot | null): Message {
   const given: [string, string | null][] = [
-    ['Name', lead.name], ['Email', lead.email], ['Company', lead.company], ['Industry', lead.industry],
-    ['Company size', lead.size], ['Main challenge', lead.challenge], ['Page', lead.source_page],
+    ['Name', lead.name], ['Email', lead.email], ['Company', lead.company], ['Role', lead.role],
+    ['Area of interest', lead.interest], ['Business challenge', lead.challenge], ['Page', lead.source_page],
     ['Received', `${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })} IST`],
   ];
   return message(

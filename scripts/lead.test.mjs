@@ -1,5 +1,6 @@
 // Saves real enquiries through the API route into an in-memory Postgres. Run: npm test
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { good, pg, post, rows as sql, snap } from './test-db.mjs';
 
@@ -21,10 +22,10 @@ test('a valid enquiry is stored with everything the visitor typed', async () => 
 });
 
 test('optional fields can be left empty', async () => {
-  const res = await send({ ...good, industry: '', size: undefined, challenge: '  ' });
+  const res = await send({ ...good, role: '', interest: undefined, challenge: '  ' });
   assert.equal(res.status, 201);
   const [row] = await rows();
-  assert.deepEqual([row.industry, row.size, row.challenge], [null, null, null]);
+  assert.deepEqual([row.role, row.interest, row.challenge], [null, null, null]);
 });
 
 test('sending the same submission again stores one row and returns the same reference', async () => {
@@ -44,7 +45,7 @@ test('two sends at the same moment store one row', async () => {
 for (const [why, change] of [
   ['no name', { name: '   ' }], ['no company', { company: '' }], ['no email', { email: undefined }],
   ['an email without a domain ending', { email: 'asha@example' }], ['two lines in the email', { email: 'a@b.com\nbcc:c@d.com' }],
-  ['a size that is not on the list', { size: '9 people' }], ['a name of 201 letters', { name: 'a'.repeat(201) }],
+  ['an interest that is not on the list', { interest: 'Anything else' }], ['a role of 201 letters', { role: 'a'.repeat(201) }], ['a name of 201 letters', { name: 'a'.repeat(201) }],
   ['a challenge of 5001 letters', { challenge: 'a'.repeat(5001) }], ['a malformed submission id', { submission_id: 'x' }],
 ]) {
   test(`${why} is refused with a reason and not stored`, async () => {
@@ -69,6 +70,22 @@ test('a filled trap field is stored and flagged, not lost', async () => {
 test('a line break inside the challenge is kept', async () => {
   await send({ ...good, challenge: 'One\r\nTwo' });
   assert.equal((await rows())[0].challenge, 'One\nTwo');
+});
+
+test('a form sent from an older page is stored', async () => {
+  const res = await send({ ...good, role: undefined, interest: undefined, challenge: undefined, industry: 'Textiles', size: '11 to 50 people' });
+  assert.equal(res.status, 201);
+  const [row] = await rows();
+  assert.deepEqual([row.name, row.company, row.role, row.interest], [good.name, good.company, null, null]);
+});
+
+test('an older database gains the new columns and keeps its leads', async () => {
+  await pg.exec('alter table leads drop column if exists role, drop column if exists interest');
+  await pg.exec(`insert into leads (submission_id, kind, name, email, company, industry, notice_version)
+    values ('${good.submission_id}', 'enquiry', 'Old lead', 'old@example.com', 'Old Co', 'Textiles', '2026-12-16')`);
+  await pg.exec(readFileSync(new URL('../db/schema.sql', import.meta.url), 'utf8'));
+  const [row] = await rows();
+  assert.deepEqual([row.name, row.industry, row.role, row.interest], ['Old lead', 'Textiles', null, null]);
 });
 
 test('a database fault never looks like success', async (t) => {

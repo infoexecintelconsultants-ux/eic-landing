@@ -23,7 +23,7 @@ export default function Privacy() {
 
           <h2>What we store</h2>
           <ul>
-            <li><strong>When you send an enquiry:</strong> your name, email address and company, and your industry, company size and main challenge if you give them.</li>
+            <li><strong>When you send an enquiry:</strong> your name, email address and company, your role if you give it, the area you are interested in and your business challenge.</li>
             <li><strong>When you ask for your assessment by email:</strong> your email address, your answers and the result.</li>
             <li><strong>When you finish the assessment without giving an address:</strong> your answers and the result, with nothing that says who you are. If you then send us an enquiry about your result, we link the two.</li>
           </ul>

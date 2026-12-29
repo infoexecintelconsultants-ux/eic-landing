@@ -47,7 +47,7 @@ test('an enquiry queues an alert to the team and a confirmation to the visitor',
   assert.deepEqual(alert.to, ['team@example.in']);
   assert.equal(alert.reply_to, good.email);
   assert.equal(alert.subject, 'New enquiry: Asha Rao, Rao Textiles [#1001]');
-  for (const v of [good.name, good.email, good.company, good.industry, good.size, good.challenge, good.source_page]) assert.ok(alert.text.includes(v) && alert.html.includes(v), v);
+  for (const v of [good.name, good.email, good.company, good.role, good.interest, good.challenge, good.source_page]) assert.ok(alert.text.includes(v) && alert.html.includes(v), v);
   assert.deepEqual(confirmation.to, [good.email]);
   assert.match(confirmation.text, /1001/);
   assert.deepEqual((await emails()).map((e) => e.status), ['sent', 'sent']);
@@ -56,10 +56,10 @@ test('an enquiry queues an alert to the team and a confirmation to the visitor',
 test('the confirmation repeats nothing the visitor typed', async (t) => {
   const { sent } = network(t);
   const spam = 'BUY-NOW-http-spam';
-  await queued({ ...good, name: spam, company: spam, industry: spam, challenge: spam });
+  await queued({ ...good, name: spam, company: spam, role: spam, challenge: spam });
   await sendDue();
   assert.ok(sent[0].text.includes(spam));
-  assert.doesNotMatch(JSON.stringify(sent[1]), /BUY-NOW/);
+  assert.doesNotMatch(JSON.stringify(sent[1]), /BUY-NOW|Not sure yet/);
 });
 
 test('typed HTML arrives in the alert as plain text', async (t) => {

@@ -31,6 +31,9 @@ create table if not exists leads (
   created_at     timestamptz not null default now()
 );
 
+-- Added in December 2026. industry and size stay above: older leads hold them.
+alter table leads add column if not exists role text, add column if not exists interest text;
+
 -- The outbox: every email is stored with its lead, then sent and retried from here (lib/outbox.ts).
 create table if not exists emails (
   id              integer generated always as identity primary key,

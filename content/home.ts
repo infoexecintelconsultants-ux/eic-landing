@@ -13,11 +13,9 @@ export const site = {
 
 /* ---------- Enquiry form ---------- */
 
-export const companySizes = ['1 to 10 people', '11 to 50 people', '51 to 200 people', 'More than 200 people'];
-
 // Stored with every lead. Change the version whenever the words change.
 export const notice = {
-  version: '2026-12-16',
+  version: '2026-12-29',
   enquiry: 'We use what you enter here to reply to your enquiry and confirm it by email. It is stored with our hosting, database and email providers, which may be outside India.',
   snapshot: 'We use your address to send your answers and this result, and to reply if you write back. They are stored with our hosting, database and email providers, which may be outside India.',
 };
@@ -30,6 +28,9 @@ export const capabilities = [
   { name: 'Data and decision intelligence', line: 'Turn business information into decisions.' },
   { name: 'Fractional AI consulting', line: 'Senior AI advice without a full-time executive hire.' },
 ];
+
+/** The consultation form's "Area of interest" list, which the server also checks. */
+export const interests = [...capabilities.map((c) => c.name), 'Not sure yet'];
 
 export const symptoms = [
   { name: 'Business data typed by hand', line: 'Orders, invoices and reports re-typed between tools.' },

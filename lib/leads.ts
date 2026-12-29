@@ -1,11 +1,11 @@
-import { companySizes, notice, questionsVersion, snapshot, type Dim, type Level } from '../content/home.ts';
+import { interests, notice, questionsVersion, snapshot, type Dim, type Level } from '../content/home.ts';
 import { pool } from './db.ts';
 import { alertMessage, confirmationMessage, type Message } from './messages.ts';
 
 export type Snapshot = { id: string; answers: number[]; levels: Record<Dim, Level> };
 export type Lead = {
   submission_id: string; kind: 'enquiry' | 'assessment'; email: string;
-  name: string | null; company: string | null; industry: string | null; size: string | null; challenge: string | null;
+  name: string | null; company: string | null; role: string | null; interest: string | null; challenge: string | null;
   source_page: string | null; spam_status: 'clean' | 'unverified' | 'suspected_spam';
 };
 
@@ -37,7 +37,7 @@ export function readLead(form: FormData): { lead: Lead; snapshot: Snapshot | nul
     submission_id: line(form, 'submission_id') || crypto.randomUUID(), // empty when the page ran without scripts
     kind: enquiry ? 'enquiry' : 'assessment',
     email: line(form, 'email'), name: line(form, 'name') || null, company: line(form, 'company') || null,
-    industry: line(form, 'industry') || null, size: line(form, 'size') || null,
+    role: line(form, 'role') || null, interest: line(form, 'interest') || null,
     challenge: text(form, 'challenge').replace(/\r\n?/g, '\n') || null,
     source_page: page(form),
     // flagged, never refused: a browser may autofill the trap for a real person
@@ -50,8 +50,8 @@ export function readLead(form: FormData): { lead: Lead; snapshot: Snapshot | nul
   if (!EMAIL.test(lead.email) || lead.email.length > 254) return { error: 'Write an email address like name@company.com.' };
   if (enquiry && !lead.company) return { error: 'Write your company’s name.' };
   if (!enquiry && !snapshot) return { error: 'Your answers did not arrive. Take the assessment again.' };
-  if (lead.size && !companySizes.includes(lead.size)) return { error: 'Choose a company size from the list.' };
-  if ([lead.name, lead.company, lead.industry].some((v) => (v ?? '').length > 200)) return { error: 'Keep the name, company and industry under 200 letters each.' };
+  if (lead.interest && !interests.includes(lead.interest)) return { error: 'Choose an area of interest from the list.' };
+  if ([lead.name, lead.company, lead.role].some((v) => (v ?? '').length > 200)) return { error: 'Keep the name, company and role under 200 letters each.' };
   if ((lead.challenge ?? '').length > 5000) return { error: 'Keep the main challenge under 5,000 letters.' };
   return { lead, snapshot };
 }
@@ -73,11 +73,11 @@ async function store(lead: Lead, snapshot: Snapshot | null): Promise<Saved> {
     if (snapshot) await insertSnapshot(db, snapshot, lead.source_page);
     // the no-op update makes a repeated submission return the reference it already has
     const { rows: [{ ref, is_new: isNew }] } = await db.query<{ ref: number; is_new: boolean }>(
-      `insert into leads (submission_id, kind, name, email, company, industry, size, challenge, source_page, spam_status, assessment_id, notice_version)
+      `insert into leads (submission_id, kind, name, email, company, role, interest, challenge, source_page, spam_status, assessment_id, notice_version)
        values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
        on conflict (submission_id) do update set submission_id = excluded.submission_id
        returning ref, xmax = 0 as is_new`,
-      [lead.submission_id, lead.kind, lead.name, lead.email, lead.company, lead.industry, lead.size, lead.challenge, lead.source_page, lead.spam_status, snapshot?.id ?? null, notice.version],
+      [lead.submission_id, lead.kind, lead.name, lead.email, lead.company, lead.role, lead.interest, lead.challenge, lead.source_page, lead.spam_status, snapshot?.id ?? null, notice.version],
     );
 
     // the emails are stored with the lead or not at all; suspected spam gets none and is listed in the daily summary

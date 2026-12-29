@@ -23,7 +23,7 @@ export const rows = async (sql, params) => (await pg.query(sql, params)).rows;
 
 export const good = {
   submission_id: '0b7c9f0e-5d7e-4c7e-9d1a-2f6f0a1b2c3d', name: 'Asha Rao', email: 'asha@example.com', company: 'Rao Textiles',
-  industry: 'Textiles', size: '11 to 50 people', challenge: 'Orders are tracked by hand.', source_page: '/v2?utm_source=linkedin',
+  role: 'Operations head', interest: 'Not sure yet', challenge: 'Orders are tracked by hand.', source_page: '/v2?utm_source=linkedin',
 };
 export const snap = {
   kind: 'assessment', submission_id: 'b1c2d3e4-5d7e-4c7e-9d1a-2f6f0a1b2c3d', email: 'asha@example.com',
