@@ -7,7 +7,7 @@ type Email = {
 };
 type Mail = { to: string; subject: string; html?: string; text: string; reply_to?: string | null; tags?: { name: string; value: string }[] };
 
-// Minutes to wait after each try. With the hourly timer the last try stays inside the 24 hours the provider remembers a key.
+// Minutes to wait after each try. With an hourly timer the last try stays inside the 24 hours the provider remembers a key.
 const WAITS = [10, 50, 110, 230, 290, 350];
 // The free plan sends 100 emails a day. Holding confirmations back keeps room for the team's alerts when a bot floods the form.
 // shortcut: one run can pass the limit by up to 19, count inside the loop if the daily limit gets tight

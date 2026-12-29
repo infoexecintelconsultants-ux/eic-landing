@@ -4,7 +4,7 @@ import { readLead, saveLead } from '../../../lib/leads.ts';
 import { sendDue } from '../../../lib/outbox.ts';
 import { tellTeam } from '../../../lib/warn.ts';
 
-// Runs after the visitor has their answer. The hourly timer picks up whatever this leaves behind.
+// Runs after the visitor has their answer. The daily timer picks up whatever this leaves behind.
 async function afterwards(kind: string, ref: number) {
   try {
     await tellTeam(`New ${kind} #${ref}`);
