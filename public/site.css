@@ -53,7 +53,7 @@
 .quiz__result > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
 .quiz__result dt { color: var(--muted); }
 .quiz__result dd { margin: 0; font-weight: 500; text-align: right; }
-.quiz__mail { display: grid; gap: var(--s-3); margin-top: var(--s-6); }
+.quiz__mail { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); margin-top: var(--s-6); }
 .quiz__mail:focus, .quiz__mail p:focus { outline: none; }
 .quiz__mail label { font-weight: 500; }
 .quiz__mail-row { display: flex; gap: var(--s-3); }
@@ -163,7 +163,7 @@ footer.closing.site-footer > .wrap { height: auto; }
 .steps h3 { font-size: var(--t-h3); }
 .engage { margin-top: var(--s-8); font-size: var(--t-lead); }
 .engage .link { background-image: none; text-decoration: underline; text-underline-offset: .2em; }
-.sols > li { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-6); border-radius: var(--r-lg); background: var(--p-bg); }
+.sols > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); align-content: start; padding: var(--s-6); border-radius: var(--r-lg); background: var(--p-bg); }
 .sols__status { width: fit-content; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: var(--t-label); font-weight: 600; color: var(--ink) !important; }
 .sols__dg { height: 260px; margin-top: var(--s-3); }
 .sols__dg .dg { width: 100%; height: 100%; }
@@ -175,7 +175,7 @@ footer.closing.site-footer > .wrap { height: auto; }
 
 /* calm motion: a smooth jump to a section, and a small rise as a block arrives. Without support, or with
    reduced motion, everything is simply there. */
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   @supports (animation-timeline: view()) {
     .rise { animation: eic-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }

@@ -88,6 +88,29 @@ test('an older database gains the new columns and keeps its leads', async () => 
   assert.deepEqual([row.name, row.industry, row.role, row.interest], ['Old lead', 'Textiles', null, null]);
 });
 
+// The table as the live site made it (origin/main, db/schema.sql). `create table if not exists` leaves it as it is.
+const liveSchema = `create table leads (
+  ref integer generated always as identity (start with 1001) primary key, submission_id uuid not null unique,
+  name text not null, email text not null, company text not null, industry text, size text, challenge text, source_page text,
+  notice_version text not null, spam_status text not null default 'clean' check (spam_status in ('clean', 'suspected_spam')),
+  created_at timestamptz not null default now())`;
+const liveInsert = (id) => `insert into leads (submission_id, name, email, company, industry, notice_version)
+  values ('${id}', 'Live lead', 'live@example.com', 'Live Co', 'Textiles', '2026-12-16')`;
+
+test('the live database takes new enquiries and assessments after db:setup, and keeps its leads', async () => {
+  const schema = readFileSync(new URL('../db/schema.sql', import.meta.url), 'utf8');
+  await pg.exec(`drop schema public cascade; create schema public; ${liveSchema}`);
+  await pg.exec(liveInsert('11111111-1111-4111-8111-111111111111'));
+  await pg.exec(schema);
+  await pg.exec(schema); // safe to run again
+  await pg.exec(liveInsert('22222222-2222-4222-8222-222222222222')); // the old code, still live until the merge
+  assert.equal((await send(good)).status, 201);
+  assert.equal((await send(snap)).status, 201);
+  await pg.exec("update leads set spam_status = 'unverified' where name = 'Live lead'");
+  assert.deepEqual((await rows()).map((r) => [r.kind, r.name]),
+    [['enquiry', 'Live lead'], ['enquiry', 'Live lead'], ['enquiry', good.name], ['assessment', null]]);
+});
+
 test('a database fault never looks like success', async (t) => {
   const log = t.mock.method(console, 'error', () => {});
   await pg.exec('drop table leads cascade');

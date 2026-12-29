@@ -31,8 +31,17 @@ create table if not exists leads (
   created_at     timestamptz not null default now()
 );
 
--- Added in December 2026. industry and size stay above: older leads hold them.
-alter table leads add column if not exists role text, add column if not exists interest text;
+-- A table made by an earlier version is brought up to date here: `create table if not exists` leaves it alone.
+-- industry and size stay above: older leads hold them. The default on kind lets the older code keep saving during a release.
+alter table leads
+  add column if not exists kind text not null default 'enquiry' check (kind in ('enquiry', 'assessment')),
+  add column if not exists assessment_id uuid references assessments (id),
+  add column if not exists role text,
+  add column if not exists interest text,
+  alter column name drop not null,
+  alter column company drop not null;
+alter table leads drop constraint if exists leads_spam_status_check;
+alter table leads add constraint leads_spam_status_check check (spam_status in ('clean', 'unverified', 'suspected_spam'));
 
 -- The outbox: every email is stored with its lead, then sent and retried from here (lib/outbox.ts).
 create table if not exists emails (
