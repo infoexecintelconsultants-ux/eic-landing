@@ -1,9 +1,9 @@
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
+import { Inter } from 'next/font/google';
 import Script from 'next/script';
 import { site } from '@/content/home';
 import { description, launched, siteUrl, title } from '@/content/seo';
-
-const ogDescription = 'Practical AI, built for growing businesses: strategy, automation and decision intelligence in four stages.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: site.name,
     title,
-    description: ogDescription,
+    description,
     url: '/',
-    images: [{ url: '/share.jpg', width: 1200, height: 630, type: 'image/jpeg', alt: 'EIC: AI consulting for growing businesses, beside a glass office tower seen from below' }],
+    images: [{ url: '/share.jpg', width: 1200, height: 630, type: 'image/jpeg', alt: 'EIC, Business Intelligence & AI Consulting Firm: intelligence that transforms business' }],
   },
   twitter: { card: 'summary_large_image' },
   robots: launched ? { 'max-image-preview': 'large' } : { index: false },
@@ -35,19 +35,21 @@ export const viewport: Viewport = {
   themeColor: '#ffffff',
 };
 
-// The palette is the client's own (deck: deep navy, white, charcoal, muted blue) through start.mjs brand;
-// keep these lines as printed.
+// The client's palette: deep navy, white, charcoal, muted blue (brief of December 2026).
+// Muted blue is too faint on navy (2.65:1), so dark grounds use white and a light tint of it.
 const palette = `:root {
-  --p-bg: #ffffff; --p-surface: #f2f4f7; --p-ink: #0b1a2e; --p-muted: #4a515c;
-  --p-accent: #2f5fa7; --p-accent-ink: #ffffff; --p-action: #2f5fa7; --p-action-ink: #ffffff;
-  --p-inv-bg: #0b1a2e; --p-inv-surface: #19273b; --p-inv-ink: #ffffff; --p-inv-muted: #98a0aa;
-  --p-inv-accent: #ffffff; --p-inv-accent-ink: #0b1a2e; --p-inv-action: #ffffff; --p-inv-action-ink: #0b1a2e;
-  --font-display: "Hanken Grotesk", system-ui, sans-serif;
-  --font-text: "Hanken Grotesk", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.038em;
+  --p-bg: #ffffff; --p-surface: #f2f4f7; --p-ink: #10243b; --p-muted: #343a40;
+  --p-accent: #42678c; --p-accent-ink: #ffffff; --p-action: #42678c; --p-action-ink: #ffffff;
+  --p-inv-bg: #10243b; --p-inv-surface: #1b3049; --p-inv-ink: #ffffff; --p-inv-muted: #b3bcc8;
+  --p-inv-accent: #8fb3d9; --p-inv-accent-ink: #10243b; --p-inv-action: #ffffff; --p-inv-action-ink: #10243b;
+  --font-display: var(--font-inter), system-ui, sans-serif;
+  --font-text: var(--font-inter), system-ui, sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.03em;
 }`;
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
 // Before first paint: the hero's words wait for motion.js (700ms fallback), the moments for their loader (2.5s fallback).
 const guards =
@@ -57,11 +59,8 @@ const guards =
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-motion="" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} data-type="service" data-radius="soft" data-buttons="block" data-motion="" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="/assets/system.css" />
         <link rel="stylesheet" href="/assets/ui/cards.css" />
         <link rel="stylesheet" href="/assets/motion/motion.css" />
@@ -74,6 +73,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        {/* page and event counts, no cookies; shows data once Web Analytics is turned on in the Vercel project */}
+        <Analytics />
         {/* the kit runs after React has hydrated, so its DOM work is never undone by hydration */}
         <Script type="module" src="/assets/system.js" strategy="afterInteractive" />
         <Script type="module" src="/assets/motion/motion.js" strategy="afterInteractive" />
