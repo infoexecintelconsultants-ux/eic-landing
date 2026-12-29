@@ -2,7 +2,9 @@ import { pool } from '../../../lib/db.ts';
 import { sendDue, sendMail } from '../../../lib/outbox.ts';
 import { tellTeam, warn } from '../../../lib/warn.ts';
 
-// Run hourly by vercel.json. Vercel sends CRON_SECRET; a missed run is not repeated, so the next one does all the waiting work.
+// Run by vercel.json at 03:30 UTC every day, the most Vercel's Hobby plan allows.
+// shortcut: a failed email waits for this run or the next lead, set the schedule to "30 * * * *" once on Pro.
+// Vercel sends CRON_SECRET; a missed run is not repeated, so the next one does all the waiting work.
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || request.headers.get('authorization') !== `Bearer ${secret}`) return new Response(null, { status: 401 });

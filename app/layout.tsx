@@ -1,4 +1,5 @@
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import Script from 'next/script';
@@ -73,8 +74,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        {/* page and event counts, no cookies; shows data once Web Analytics is turned on in the Vercel project */}
+        {/* page and event counts, then loading speed; no cookies. Each shows data once it is turned on in the Vercel project */}
         <Analytics />
+        <SpeedInsights />
         {/* the kit runs after React has hydrated, so its DOM work is never undone by hydration */}
         <Script type="module" src="/assets/system.js" strategy="afterInteractive" />
         <Script type="module" src="/assets/motion/motion.js" strategy="afterInteractive" />
