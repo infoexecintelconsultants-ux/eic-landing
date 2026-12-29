@@ -27,7 +27,7 @@ export default function Terms() {
           <p>The assessment gives a directional result from five answers. It is not an audit, a validated maturity score or a guarantee of any return, and it should not be the only basis for a decision.</p>
 
           <h2>Solutions shown here</h2>
-          <p>A solution marked as in development is not yet available, and what it does may change.</p>
+          <p>A solution marked as a concept or in development is not yet available, and what it does may change.</p>
 
           <h2>Ownership</h2>
           <p>The text, design and logo belong to {site.fullName} unless stated otherwise. Photographs that come from others are listed on the <a href="/credits">credits page</a>.</p>

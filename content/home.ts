@@ -238,19 +238,19 @@ export function diagramSpec(d: Pick<Department, 'diagram'>) {
 /* ---------- Solutions ---------- */
 
 // "Demo" only once a visitor can open one.
-export const solutions: { name: string; line: string; status: 'In development' | 'Demo'; diagram: Department['diagram'] }[] = [
+export const solutions: { name: string; line: string; status: 'Concept' | 'In development' | 'Demo'; diagram: Department['diagram'] }[] = [
   {
-    name: 'Retail customer retention', status: 'In development',
+    name: 'Retail customer retention', status: 'Concept',
     line: 'Shopify integration, purchase-based refill reminders and consent-aware WhatsApp workflows.',
     diagram: { input: ['Shopify orders', 'ui:package', 'Purchase history'], core: ['Refill timing', 'ui:refresh-cw'], lanes: [['Reminder due', 'ui:bell', 'By customer'], ['WhatsApp message', 'ui:message-circle', 'Only with consent'], ['Opt-out kept', 'ui:check-check', 'No more messages']] },
   },
   {
-    name: 'Executive financial intelligence', status: 'In development',
+    name: 'Executive financial intelligence', status: 'Concept',
     line: 'Revenue, costs, profitability and outstanding payments.',
     diagram: { input: ['Accounting data', 'ui:receipt', 'Your books'], core: ['Executive view', 'ui:layout-dashboard'], lanes: [['Revenue and costs', 'ui:chart-column', 'By month'], ['Profitability', 'ui:trending-up', 'By line'], ['Outstanding payments', 'ui:flag', 'To follow up']] },
   },
   {
-    name: 'Workflow automation', status: 'In development',
+    name: 'Workflow automation', status: 'Concept',
     line: 'Connect systems and reduce repetitive tasks.',
     diagram: { input: ['Business systems', 'ui:database', 'Orders, CRM, books'], core: ['Workflow', 'ui:workflow'], lanes: [['Records updated', 'ui:refresh-cw', 'No re-typing'], ['Task assigned', 'ui:user-check', 'To a person'], ['Exception flagged', 'ui:flag', 'For review']] },
   },

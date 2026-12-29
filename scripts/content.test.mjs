@@ -30,7 +30,7 @@ test('HR offers no screening or hiring', () => {
 
 test('no solution is shown without its status', () => {
   assert.equal(solutions.length, 3);
-  for (const s of solutions) assert.ok(['In development', 'Demo'].includes(s.status), s.name);
+  for (const s of solutions) assert.ok(['Concept', 'In development', 'Demo'].includes(s.status), s.name);
 });
 
 test('every drawing has its icons', () => {
