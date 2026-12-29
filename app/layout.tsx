@@ -1,10 +1,9 @@
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import Script from 'next/script';
 import { site } from '@/content/home';
 import { description, launched, siteUrl, title } from '@/content/seo';
-
-const ogDescription = 'Practical AI, built for growing businesses: strategy, automation and decision intelligence in four stages.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -15,9 +14,9 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: site.name,
     title,
-    description: ogDescription,
+    description,
     url: '/',
-    images: [{ url: '/share.jpg', width: 1200, height: 630, type: 'image/jpeg', alt: 'EIC: AI consulting for growing businesses, beside a glass office tower seen from below' }],
+    images: [{ url: '/share.jpg', width: 1200, height: 630, type: 'image/jpeg', alt: 'EIC, Business Intelligence & AI Consulting Firm: intelligence that transforms business' }],
   },
   twitter: { card: 'summary_large_image' },
   robots: launched ? { 'max-image-preview': 'large' } : { index: false },
@@ -74,6 +73,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        {/* page and event counts, no cookies; shows data once Web Analytics is turned on in the Vercel project */}
+        <Analytics />
         {/* the kit runs after React has hydrated, so its DOM work is never undone by hydration */}
         <Script type="module" src="/assets/system.js" strategy="afterInteractive" />
         <Script type="module" src="/assets/motion/motion.js" strategy="afterInteractive" />

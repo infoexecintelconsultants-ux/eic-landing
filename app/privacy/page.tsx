@@ -39,7 +39,8 @@ export default function Privacy() {
             <li>Neon stores the database.</li>
             <li>Resend sends the emails.</li>
           </ul>
-          <p>When you send a form, Vercel also checks that a person sent it and not a program. That check reads technical details of your browser and may set a cookie. The site’s typeface loads from Google Fonts, so Google sees your internet address too. We use no advertising or visitor tracking.</p>
+          <p>When you send a form, Vercel also checks that a person sent it and not a program. That check reads technical details of your browser and may set a cookie.</p>
+          <p>We count visits with Vercel Web Analytics: which pages are read, where visitors came from, roughly where they are and what kind of device they use, and how often a form is sent or the assessment finished. It sets no cookies, we cannot tell who you are from it, and nothing you type is sent to it. We use no advertising.</p>
           <p>Until an enquiry is sent, what you type stays in your own browser tab, so that a reload does not lose it.</p>
 
           <h2>How long we keep it</h2>

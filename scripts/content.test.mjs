@@ -38,3 +38,9 @@ test('every drawing has its icons', () => {
     assert.ok(existsSync(new URL(`../public/assets/icons/${icon.replace(':', '-')}.svg`, import.meta.url)), `${d.name}: ${icon}`);
   }
 });
+
+test('search results carry the brief’s title and description', async () => {
+  const { title, description } = await import('../content/seo.ts');
+  assert.equal(title, 'EIC: Business Intelligence & AI Consulting Firm');
+  assert.equal(description, 'Executive Intelligence Consultants help growing businesses turn AI, data and technology into better decisions, smarter operations and measurable business value.');
+});

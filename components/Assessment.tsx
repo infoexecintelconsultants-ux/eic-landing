@@ -1,5 +1,6 @@
 'use client';
 
+import { track } from '@vercel/analytics';
 import { useEffect, useRef, useState } from 'react';
 import { dims, nextSteps, questions, questionsVersion, snapshot } from '@/content/home';
 import { newId } from '@/lib/new-id';
@@ -18,6 +19,7 @@ export default function Assessment() {
   // counts the assessment without a name; the visitor's result never waits for it
   useEffect(() => {
     if (!done) return;
+    track('Assessment finished'); // the event's name only: never the answers
     const newest = newId();
     setId(newest);
     const body = new FormData();

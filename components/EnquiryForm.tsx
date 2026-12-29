@@ -1,5 +1,6 @@
 'use client';
 
+import { track } from '@vercel/analytics';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { interests, notice, site } from '@/content/home';
 import { newId } from '@/lib/new-id';
@@ -58,6 +59,7 @@ export default function EnquiryForm({ className = '' }: { className?: string }) 
     const slow = setTimeout(() => setStatus({ kind: 'slow' }), 300);
     const answer = await sendLead(body);
     if (answer.kind === 'sent') {
+      track('Consultation sent'); // the event's name only: nothing from the form
       attempt.current = undefined;
       keep(null);
       el.reset();

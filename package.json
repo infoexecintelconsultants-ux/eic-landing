@@ -13,6 +13,7 @@
     "db:erase": "node --env-file=.env.local scripts/erase.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "@vercel/functions": "^4.0.1",
     "botid": "^1.5.15",
     "next": "^16.5.1",

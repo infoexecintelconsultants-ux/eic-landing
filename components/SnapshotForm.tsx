@@ -1,5 +1,6 @@
 'use client';
 
+import { track } from '@vercel/analytics';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { notice, questionsVersion } from '@/content/home';
 import { newId } from '@/lib/new-id';
@@ -28,7 +29,9 @@ export default function SnapshotForm({ assessmentId, answers }: { assessmentId: 
     body.set('answers', answers.join(','));
     body.set('questions_version', String(questionsVersion));
     setStatus({ kind: 'busy' });
-    setStatus(await sendLead(body));
+    const answer = await sendLead(body);
+    if (answer.kind === 'sent' && answer.emailed) track('Snapshot emailed');
+    setStatus(answer);
     busy.current = false;
   };
 

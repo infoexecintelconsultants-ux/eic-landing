@@ -6,6 +6,6 @@ export const dynamic = 'force-static';
 
 // Canonical, indexable pages only: /credits is noindex.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ['/', '/privacy', ...live().map((a) => `/insights/${a.slug}`)];
+  const paths = ['/', '/privacy', '/terms', ...live().map((a) => `/insights/${a.slug}`)];
   return paths.map((path) => ({ url: `${siteUrl}${path}` }));
 }
